@@ -2,14 +2,16 @@
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Flip 7 Punkteblock</title>
-<meta name="claude:search" content="Punkteblock (score sheet, score keeper) für das Kartenspiel Flip 7. Man legt Spieler an und trägt pro Runde die Punkte jedes Spielers direkt in der Liste ein; die Seite zählt zusammen. Wahlweise tippt man stattdessen die Karten an, und x2, Pluskarten und Flip-7-Bonus werden ausgerechnet. Mit Rangliste, Rundentabelle, Rückgängig, Archiv früherer Spiele und Sicherungsdatei; läuft auch offline. Kobaltblau und Rosa, die ersten drei Plätze in Gold, Silber und Bronze.">
-<meta name="theme-color" content="#2447d8">
+<meta name="claude:search" content="Punkteblock (score sheet, score keeper) für das Kartenspiel Flip 7. Man legt Spieler an und trägt pro Runde die Punkte jedes Spielers direkt in der Liste ein; die Seite zählt zusammen. Wahlweise tippt man stattdessen die Karten an, und x2, Pluskarten und Flip-7-Bonus werden ausgerechnet. Mit Rangliste, Rundentabelle, Rückgängig, Archiv früherer Spiele und Sicherungsdatei; läuft auch offline. Kobaltblau und Rosa, die ersten drei Plätze in Gold, Silber und Bronze, hell oder dunkel je nach Systemeinstellung.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#2447d8" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#18245f" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-title" content="Flip 7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffe1eb,#111b4d);--ink:light-dark(#141a3a,#f3f4ff);--mut:light-dark(#5a4a63,#b9c1ee);--row:light-dark(#fff,#1d2a6b);--line:light-dark(#f3bfd0,#34449a);--blue:light-dark(#2447d8,#2c49c9);--btn:light-dark(#2447d8,#ffb3cb);--btnink:light-dark(#fff,#141a3a);--bar:light-dark(#2447d8,#ff8fb3);--red:light-dark(#c2183a,#ff9aa9);--sun:#ffd83d}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--sun:#ffd83d;--bg:#ffe1eb;--ink:#141a3a;--mut:#5a4a63;--row:#fff;--line:#f3bfd0;--blue:#2447d8;--edge:#1731a0;--btn:#2447d8;--btnink:#fff;--bar:#2447d8;--red:#c2183a;--tab:#fff;--tabink:#1b36ad;--card:#fff;--sheet:#2447d8;--sin:#1b36ad;--sline:#9db0ff;--soft:#d5ddff;--sbtn:#fff;--sbtnink:#1b36ad;--bust:#ffd9df;--bustink:#a30f2d;--gold:#ffd21f;--silver:#cfd6e4;--bronze:#eba06a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1433;--ink:#f0f2ff;--mut:#aeb6e0;--row:#1a2350;--line:#35427f;--blue:#18245f;--edge:#0c1338;--btn:#ffb3cb;--btnink:#141a3a;--bar:#ff8fb3;--red:#ff9aa9;--tab:#ffb3cb;--tabink:#141a3a;--card:#e4e8f8;--sheet:#18235a;--sin:#0f1740;--sline:#5063b5;--soft:#b9c3f2;--sbtn:#ffb3cb;--sbtnink:#141a3a;--bust:#4d1b38;--bustink:#ffb3c0;--gold:#e8bb1c;--silver:#aeb8cd;--bronze:#cd8552}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}button{transition:transform .18s cubic-bezier(.34,1.56,.64,1);cursor:pointer;border:0;min-height:44px;border-radius:12px;background:none;touch-action:manipulation}
@@ -28,9 +30,9 @@ h1,h2,p{margin:0}h1{font-weight:900;font-size:32px;line-height:1.05}h2{font-weig
 </style></head><body>
 <style>
 header{background:var(--blue);color:#fff;padding:14px 0 18px;overflow:hidden}
-nav{display:flex;gap:6px;margin:0 -8px 10px}nav button{padding:6px 12px;font-weight:500;border-radius:10px}nav button[aria-current]{background:#fff;color:#1b36ad}
+nav{display:flex;gap:6px;margin:0 -8px 10px}nav button{padding:6px 12px;font-weight:500;border-radius:10px}nav button[aria-current]{background:var(--tab);color:var(--tabink)}
 .fan{display:flex;justify-content:center;height:150px;margin:10px 0 6px;padding-top:22px}
-.fan i{font-style:normal;flex:none;width:72px;height:106px;margin:0 -14px;border-radius:10px;background:#fff;display:grid;place-items:center;font-weight:900;font-size:38px;box-shadow:-3px 3px 0 #1731a0;transform-origin:50% 130%;cursor:pointer}
+.fan i{font-style:normal;flex:none;width:72px;height:106px;margin:0 -14px;border-radius:10px;background:var(--card);display:grid;place-items:center;font-weight:900;font-size:38px;box-shadow:-3px 3px 0 var(--edge);transform-origin:50% 130%;cursor:pointer}
 header p{margin-top:6px;opacity:.92}
 </style>
 <header><div class="in" id="head"></div></header>
@@ -51,9 +53,9 @@ main{padding:18px 0 48px}
 .pt input{width:100%;height:48px;border:2px solid var(--line);border-radius:11px;background:var(--bg);text-align:center;font-weight:700;font-size:20px;padding:0}.pt input::placeholder{color:var(--mut);font-weight:400}
 .pl .pt button{display:block;width:44px;height:48px;padding:0;text-align:center;border-radius:11px;background:var(--bg);color:var(--red);font-size:18px}.pl .pt button[aria-pressed=true]{background:#c2183a;color:#fff}
 .pt .tot{min-width:0;font-size:28px;margin-right:2px}.pt b{font-size:17px}
-.seg{display:flex;gap:4px;background:var(--row);border-radius:14px;padding:4px;margin-bottom:18px}.seg button{flex:1;font-weight:500;padding:6px}.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.seg{display:flex;gap:4px;background:var(--row);border-radius:14px;padding:4px;margin-bottom:18px}.seg.sort{margin:14px 0 0}.seg button{flex:1;font-weight:500;padding:6px}.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
 /* Plätze: Gold, Silber, Bronze */
-.pl .r1{--pc:#ffd21f}.pl .r2{--pc:#cfd6e4}.pl .r3{--pc:#eba06a}
+.pl .r1{--pc:var(--gold)}.pl .r2{--pc:var(--silver)}.pl .r3{--pc:var(--bronze)}
 .pl .r1,.pl .r2,.pl .r3{background:var(--pc);color:#141a3a;--ink:#141a3a;--mut:#322a45;--bg:#ffffffb8;--bar:#141a3a;--line:#141a3a40;--red:#a30f2d}
 .pl .r1 .rk,.pl .r2 .rk,.pl .r3 .rk{background:#141a3a;color:var(--pc)}.rk{font-size:18px;font-weight:900}
 .pl .r1 .f7{background:#141a3a;color:var(--pc)}.pl .r1 :focus-visible,.pl .r1:focus-visible{outline-color:#141a3a}
@@ -68,7 +70,7 @@ td button{width:100%;min-width:54px;font-weight:500}td .bust{color:var(--red)}td
 </style>
 <main><div class="in" id="app"></div></main>
 <style>
-dialog{border:0;padding:0;width:100%;max-width:560px;max-height:100dvh;margin:auto auto 0;background:#2447d8;color:#fff;border-radius:22px 22px 0 0;overflow:auto}
+dialog{border:0;padding:0;width:100%;max-width:560px;max-height:100dvh;margin:auto auto 0;background:var(--sheet);color:#fff;border-radius:22px 22px 0 0;overflow:auto}
 @media(min-width:620px){dialog{margin:auto;border-radius:22px}}
 dialog::backdrop{background:#0b1238b0}
 @keyframes up{from{transform:translateY(100%)}70%{transform:translateY(-8px)}}@keyframes down{to{transform:translateY(105%)}}@keyframes in{from{opacity:0}}@keyframes off{to{opacity:0}}
@@ -77,18 +79,18 @@ dialog.out{animation:down .2s ease-in forwards;pointer-events:none}dialog.out::b
 @keyframes hop{from{transform:translateY(80px) scale(.9);opacity:0}}#msg{animation:hop .35s cubic-bezier(.34,1.56,.64,1)}
 #fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9}#fx i{position:absolute;left:50%;top:150px;width:15px;height:21px;margin:-10px;border-radius:4px;will-change:transform}
 #sheet{padding:14px 16px 16px}
-.top{display:flex;align-items:center;gap:10px}.top div{flex:1}.top b{font-size:22px;font-weight:900;overflow-wrap:anywhere;line-height:1.1}.top small{display:block;font-size:14px;color:#d5ddff}
+.top{display:flex;align-items:center;gap:10px}.top div{flex:1}.top b{font-size:22px;font-weight:900;overflow-wrap:anywhere;line-height:1.1}.top small{display:block;font-size:14px;color:var(--soft)}
 #sum{font-weight:900;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
-#calc{font-size:14px;color:#d5ddff;min-height:21px;margin:2px 0 8px}#calc.f7{color:var(--sun);font-weight:700}
+#calc{font-size:14px;color:var(--soft);min-height:21px;margin:2px 0 8px}#calc.f7{color:var(--sun);font-weight:700}
 .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.cards button{height:66px;border-radius:10px;background:#fff;color:var(--c);font-weight:900;font-size:28px}
+.cards button{height:66px;border-radius:10px;background:var(--card);color:var(--c);font-weight:900;font-size:28px}
 .cards button[aria-pressed=true]{background:var(--c);color:#fff;box-shadow:0 0 0 3px #fff;transform:translateY(-3px)}
 .mods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:14px 0}
-.mods button{height:50px;border:2px solid #9db0ff;font-weight:700;font-size:18px;padding:0}.mods button[aria-pressed=true]{background:#ffb3cb;border-color:#ffb3cb;color:#141a3a}
+.mods button{height:50px;border:2px solid var(--sline);font-weight:700;font-size:18px;padding:0}.mods button[aria-pressed=true]{background:#ffb3cb;border-color:#ffb3cb;color:#141a3a}
 .low{display:flex;gap:10px;margin-bottom:10px}.low>*{flex:1}
-.low button{background:#ffd9df;color:#a30f2d;font-weight:700}.low button[aria-pressed=true]{background:#c2183a;color:#fff;box-shadow:0 0 0 3px #fff}
-.low input{height:48px;border-radius:12px;border:2px solid #9db0ff;background:#1b36ad;color:#fff;padding:0 12px;width:100%}.low input::placeholder{color:#c6d0ff}
-#sheet .main{background:#fff;color:#1b36ad}#sheet .x{width:44px;font-size:22px;color:#fff}
+.low button{background:var(--bust);color:var(--bustink);font-weight:700}.low button[aria-pressed=true]{background:#c2183a;color:#fff;box-shadow:0 0 0 3px #fff}
+.low input{height:48px;border-radius:12px;border:2px solid var(--sline);background:var(--sin);color:#fff;padding:0 12px;width:100%}.low input::placeholder{color:#c6d0ff}
+#sheet .main{background:var(--sbtn);color:var(--sbtnink)}#sheet .x{width:44px;font-size:22px;color:#fff}
 </style>
 <dialog id="dlg" aria-label="Karten eintragen"><div id="sheet"></div></dialog>
 <input id="file" type="file" accept=".json,application/json,text/plain" hidden>
@@ -99,7 +101,8 @@ const $=i=>document.getElementById(i),KEY='flip7-block-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#5b6475','#8a5a2b','#8f6b00','#d6245c','#1b7a63','#2b8a3e','#a8329e','#c9400c','#5a7300','#6741d9','#c92a2a','#1971c2','#343a56'];
 const MOD=[2,4,6,8,10],rid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-let games={},dirty={},gone={},db=null,busy=false,timer=0,touched=false,warned=false,full=false,late=false,arm='';
+let games={},dirty={},gone={},db=null,busy=false,timer=0,touched=false,warned=false,full=false,late=false,auto=false,arm='';
+try{auto=localStorage.getItem(KEY+'-sort')==='1'}catch{}
 let S={view:'setup',gid:null,setup:null,sheet:null};
 
 /* Wertung: Zahlen, dann x2, dann Pluskarten, dann Flip-7-Bonus */
@@ -185,15 +188,17 @@ const cta=g=>{const o=g.players.filter(p=>!has(g.draft[p.id]));return!o.length?'
 function live(g,id){const t=total(g,{id}),w=Math.min(100,t/g.target*100);$('pw-'+id).style.transform=`scaleX(${Math.min(1,(w+pts(g.draft[id])/g.target*100)/100)})`;
   $('pb-'+id).setAttribute('aria-pressed',!!g.draft[id].b);const dis=g.players.some(p=>!has(g.draft[p.id]));if($('commit').disabled&&!dis)pop($('commit'));$('commit').disabled=dis;last.dis=dis;$('commit').textContent=cta(g)}
 function vGame(){
-  const g=games[S.gid],s=state(g),n=g.rounds.length,open=g.players.filter(p=>!has(g.draft[p.id])),giver=g.players[n%g.players.length];
+  const g=games[S.gid],s=state(g),n=g.rounds.length,open=g.players.filter(p=>!has(g.draft[p.id])),giver=g.players[n%g.players.length],order=g.players.map((p,i)=>i);
+  if(auto)order.sort((a,b)=>s.t[b]-s.t[a]||a-b);
   if(s.won)head(`${esc(s.won.name)} gewinnt!`,`${s.max} Punkte nach ${n} ${n===1?'Runde':'Runden'}`,fan([12,11,10,9,8,7,6]));
   else head(`Runde ${n+1}`,s.hit?`Gleichstand mit ${s.max} Punkten: noch eine Runde!`:`${esc(giver.name)} gibt. Ziel: ${g.target} Punkte`);
-  $('app').innerHTML=`<div class="pl">${g.players.map((p,i)=>{
-    const t=s.t[i],e=g.draft[p.id],rank=1+s.t.filter(x=>x>t).length,rc=s.max&&rank<4?'r'+rank:'',rk=`<span class="rk" aria-label="Platz ${s.max?rank:'offen'}">${s.max?rank:'–'}</span>`,[c,v]=cell(e),w=Math.min(100,t/g.target*100),w2=Math.min(100-w,pts(e)/g.target*100);
+  $('app').innerHTML=`<div class="pl">${order.map(i=>{
+    const p=g.players[i],t=s.t[i],e=g.draft[p.id],rank=1+s.t.filter(x=>x>t).length,rc=s.max&&rank<4?'r'+rank:'',rk=`<span class="rk" aria-label="Platz ${s.max?rank:'offen'}">${s.max?rank:'–'}</span>`,[c,v]=cell(e),w=Math.min(100,t/g.target*100),w2=Math.min(100-w,pts(e)/g.target*100);
     if(g.mode==='p'&&!s.won)return `<div data-k="${p.id}" class="pt ${rc}">${rk}<b>${esc(p.name)}<small>${t>=g.target?'Ziel erreicht':'noch '+(g.target-t)}</small></b><span class="tot">${t}</span><input id="pt-${p.id}" data-p="${p.id}" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="+" aria-label="Punkte für ${esc(p.name)}" value="${has(e)?pts(e):''}"><button data-a="pbust" data-p="${p.id}" id="pb-${p.id}" aria-pressed="${!!e&&e.b}" aria-label="${esc(p.name)} hat verzockt">✕</button><span class="bar"><i class="soft" id="pw-${p.id}" style="transform:scaleX(${(w+w2)/100})"></i><i id="bw-${p.id}" style="transform:scaleX(${w/100})"></i></span></div>`;
     const lbl=s.won?'':`<span class="now ${c}">${c==='open'?'Karten':c==='bust'?'Verzockt':'+'+v}</span>`;
     return `<button data-k="${p.id}" id="p-${p.id}" class="${rc}" ${s.won?'disabled style="cursor:default"':`data-a="open" data-r="-1" data-p="${p.id}"`}>${rk}<b>${esc(p.name)}<small>${t>=g.target?'Ziel erreicht':'noch '+(g.target-t)}</small></b>${lbl||'<span></span>'}<span class="tot">${t}</span><span class="bar"><i class="soft" id="pw-${p.id}" style="transform:scaleX(${(w+w2)/100})"></i><i id="bw-${p.id}" style="transform:scaleX(${w/100})"></i></span></button>`}).join('')}</div>
   ${s.won?`<button class="main" data-a="again" id="again">Revanche</button>`:`<button class="main" data-a="commit" id="commit" ${open.length?'disabled':''}>${esc(cta(g))}</button>${g.mode==='p'?'<p class="note">✕ heißt verzockt und zählt 0 Punkte.</p>':''}`}
+  <div class="seg sort" role="group" aria-label="Sortierung der Liste">${[['0','Eigene Reihenfolge'],['1','Nach Punkten']].map(([v,l])=>`<button data-a="sort" data-v="${v}" id="so-${v}" aria-pressed="${auto===(v==='1')}">${l}</button>`).join('')}</div>
   <div class="two">${n?'<button class="sub" data-a="undo" id="undo">Letzte Runde zurückholen</button>':''}<button class="sub" data-a="edit" id="edit">Spieler und Ziel</button></div>
   ${n?`<h2>Runden</h2><div class="scroll"><table><thead><tr><th>Nr.</th>${g.players.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${g.rounds.map((r,i)=>`<tr><td>${i+1}</td>${g.players.map(p=>{const[c,v]=cell(r[p.id]);return`<td><button id="r${i}-${p.id}" class="${c}" data-a="open" data-r="${i}" data-p="${p.id}" aria-label="Runde ${i+1}, ${esc(p.name)}: ${c==='bust'?'verzockt':v}, ändern">${v}</button></td>`}).join('')}</tr>`).reverse().join('')}</tbody></table></div><p class="note">${g.mode==='p'?'':'✕ heißt verzockt, Gelb heißt Flip 7. '}Zum Korrigieren auf eine Zahl tippen.</p>`:''}`}
 
@@ -209,7 +214,6 @@ function vList(){
   ${inst?'<div class="two"><button class="main" data-a="install" id="install">Als App installieren</button></div>':''}`}
 
 const rec=(make)=>{const g=games[S.gid],{r,p}=S.sheet,o=r<0?g.draft:g.rounds[r];if(!o[p]&&make)o[p]=blank();return o[p]||blank()};
-function nextP(){const g=games[S.gid];if(S.sheet.r>=0)return null;const i=g.players.findIndex(p=>p.id===S.sheet.p),o=[...g.players.slice(i+1),...g.players.slice(0,i)];return o.find(p=>!has(g.draft[p.id]))||null}
 function readout(){
   const e=rec();$('sum').textContent=pts(e);const c=$('calc');c.className=flip(e)?'f7':'';
   c.textContent=full?'Mehr als 7 Zahlenkarten gehen nicht':e.b?'Verzockt: 0 Punkte in dieser Runde':e.man!==null?'Punkte direkt eingetragen':!e.c.length&&!e.m.length&&!e.x?games[S.gid].mode==='p'?'Neue Punktzahl eintragen':'Karten antippen, die ausliegen':
@@ -219,12 +223,12 @@ function vSheet(keep){
   if(!S.sheet||S.view!=='spiel'||!g||!g.players.some(p=>p.id===S.sheet.p)||S.sheet.r>=g.rounds.length){S.sheet=null;shut(d);return}
   if(d.classList.contains('out')){clearTimeout(ct);d.classList.remove('out')}
   if(keep&&d.open){readout();return}
-  const e=rec(),p=g.players.find(p=>p.id===S.sheet.p),nx=nextP();
+  const e=rec(),p=g.players.find(p=>p.id===S.sheet.p);
   $('sheet').innerHTML=`<div class="top"><div><b>${esc(p.name)}</b><small>Runde ${(S.sheet.r<0?g.rounds.length:S.sheet.r)+1}</small></div><span id="sum" aria-live="polite"></span><button class="x" data-a="close" id="close" aria-label="Schließen">×</button></div><p id="calc"></p>
   ${g.mode==='p'?'':`<div class="cards">${ALL.map(n=>`<button data-a="card" data-n="${n}" id="c${n}" style="--c:${COL[n]}" aria-pressed="${!e.b&&e.man===null&&e.c.includes(n)}">${n}</button>`).join('')}</div>
   <div class="mods"><button data-a="x2" id="x2" aria-pressed="${!e.b&&e.man===null&&e.x}">×2</button>${MOD.map(n=>`<button data-a="mod" data-n="${n}" id="m${n}" aria-pressed="${!e.b&&e.man===null&&e.m.includes(n)}">+${n}</button>`).join('')}</div>`}
   <div class="low"><button data-a="bust" id="bust" aria-pressed="${e.b}">Verzockt</button><input id="man" type="number" inputmode="numeric" min="0" max="999" placeholder="Punkte direkt" aria-label="Punkte direkt eintragen" value="${e.man!==null?e.man:g.mode==='p'&&has(e)?pts(e):''}"></div>
-  <button class="main" data-a="next" id="next">${nx?'Weiter zu '+esc(nx.name):'Fertig'}</button>`;
+  <button class="main" data-a="next" id="next">Fertig</button>`;
   readout();if(!d.open)d.showModal()}
 
 /* Animationen: nur transform und opacity, damit es auch auf dem Handy flüssig bleibt.
@@ -246,9 +250,10 @@ function confetti(){
   for(let i=0;i<46;i++){const c=document.createElement('i'),x=(Math.random()-.5)*W,h=60+Math.random()*130,q=(Math.random()-.5)*1400;c.style.background=C[i%C.length];f.append(c);
     mv(c,[{transform:'translate(0,0) scale(.3)',easing:'cubic-bezier(.1,.7,.4,1)'},{transform:`translate(${x*.7}px,${-h}px) rotate(${q*.35}deg) scale(1)`,offset:.28,easing:'cubic-bezier(.5,0,.9,.7)'},{transform:`translate(${x*1.15}px,${H}px) rotate(${q}deg) scale(1)`}],1700+Math.random()*1100,{delay:250+Math.random()*160,easing:'linear',fill:'both'})}
   setTimeout(()=>f.remove(),3400)}
-const places=()=>{const o={};document.querySelectorAll('#app [data-k]').forEach(e=>o[e.dataset.k]=[e.offsetTop,getComputedStyle(e).backgroundColor]);return o};
+const top=e=>e.offsetTop-e.parentElement.offsetTop;
+const places=()=>{const o={};document.querySelectorAll('#app [data-k]').forEach(e=>o[e.dataset.k]=[top(e),getComputedStyle(e).backgroundColor]);return o};
 function stand(){
-  const o={view:S.view,gid:S.gid,sheet:S.sheet&&S.sheet.r+S.sheet.p,t:{},b:{},n:0,won:false,f7:false,dis:true};
+  const o={view:S.view,gid:S.gid,sheet:S.sheet&&S.sheet.r+S.sheet.p,t:{},b:{},n:0,won:false,f7:false,dis:true,auto};
   if(S.view==='spiel'){const g=games[S.gid],s=state(g);o.n=g.rounds.length;o.won=!!s.won;g.players.forEach((p,i)=>{const w=Math.min(1,s.t[i]/g.target);o.t[p.id]=s.t[i];o.b[p.id]=[w,Math.min(1,w+pts(g.draft[p.id])/g.target)]});o.dis=!$('commit')||$('commit').disabled;o.f7=!!S.sheet&&flip(rec())}
   return o}
 function play(was){
@@ -265,7 +270,9 @@ function play(was){
       const a=o.b[k]||[0,0],b=n.b[k];
       if(a[0]!==b[0])mv($('bw-'+k),[{transform:`scaleX(${a[0]})`},{transform:`scaleX(${b[0]})`}],700,{delay:wait,easing:OUT});
       if(a[1]!==b[1])mv($('pw-'+k),[{transform:`scaleX(${a[1]})`},{transform:`scaleX(${b[1]})`}],500,{delay:wait,easing:OUT});
-      if(next&&gain>0)mv(e,[{transform:'none'},{transform:'translateY(-7px) scale(1.015)'},{transform:'none'}],460,{delay:wait,easing:'ease-in-out'});
+      const from=was[k]?was[k][0]-top(e):0;
+      if(auto!==o.auto||auto&&Math.abs(from)>40){if(from)mv(e,[{transform:`translateY(${from}px)`},{transform:'none'}],560,{delay:next?rows.length*110+420:i*25,easing:OUT})}
+      else if(next&&gain>0)mv(e,[{transform:'none'},{transform:'translateY(-7px) scale(1.015)'},{transform:'none'}],460,{delay:wait,easing:'ease-in-out'});
       const bg=was[k]&&was[k][1],now=getComputedStyle(e).backgroundColor;
       if(bg&&bg!==now){mv(e,[{backgroundColor:bg},{backgroundColor:now}],500,{delay:wait+250,easing:'ease'});mv(e.querySelector('.rk'),[{transform:'rotateY(-180deg) scale(.6)'},{transform:'none'}],620,{delay:wait+250})}});
     if(next){mv(h,[{transform:'translateY(16px) scale(.9)',opacity:0},{transform:'none',opacity:1}],450);
@@ -275,7 +282,7 @@ function play(was){
     if(d&&d.a==='pbust'&&d.on)shake(rows.find(e=>e.dataset.k===d.p));
   }else rows.forEach(e=>{const a=was[e.dataset.k];
     if(!a)mv(e,[{transform:'scale(.8)',opacity:0},{transform:'none',opacity:1}],380);
-    else if(a[0]!==e.offsetTop)mv(e,[{transform:`translateY(${a[0]-e.offsetTop}px)`},{transform:'none'}],380,{easing:OUT})});
+    else if(a[0]!==top(e))mv(e,[{transform:`translateY(${a[0]-top(e)}px)`},{transform:'none'}],380,{easing:OUT})});
   /* Kartenfenster */
   if(!n.sheet||!o)return;
   if(o.sheet&&o.sheet!==n.sheet)mv($('sheet'),[{transform:'translateX(56px)',opacity:0},{transform:'none',opacity:1}],320,{easing:OUT});
@@ -308,8 +315,9 @@ const act={
   edit(){const g=games[S.gid];S.setup={edit:g.id,mode:g.mode,target:g.target,p:g.players.map(p=>({...p}))};S.view='setup';scrollTo(0,0)},
   open(b){S.sheet={r:+b.dataset.r,p:b.dataset.p}},
   pbust(b){const g=games[S.gid],id=b.dataset.p,was=g.draft[id]&&g.draft[id].b;g.draft[id]={...blank(),b:!was};save(g)},
+  sort(b){auto=b.dataset.v==='1';try{localStorage.setItem(KEY+'-sort',auto?'1':'0')}catch{}},
   close(){S.sheet=null},
-  next(){const e=rec(true);e.ok=true;save(games[S.gid]);const n=nextP();S.sheet=n?{r:-1,p:n.id}:null},
+  next(){const e=rec(true);e.ok=true;save(games[S.gid]);S.sheet=null},
   card(b){const n=+b.dataset.n,e=rec(true),i=e.c.indexOf(n),clr=e.b||e.man!==null;
     if(clr){e.b=false;e.man=null;if(i<0&&e.c.length<7)e.c.push(n)}else if(i>=0)e.c.splice(i,1);else if(e.c.length>=7){full=true;return}else e.c.push(n);save(games[S.gid])},
   mod(b){const n=+b.dataset.n,e=rec(true),i=e.m.indexOf(n),clr=e.b||e.man!==null;e.b=false;e.man=null;if(i<0)e.m.push(n);else if(!clr)e.m.splice(i,1);save(games[S.gid])},
