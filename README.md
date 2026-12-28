@@ -1,6 +1,6 @@
 # Flip 7 Punkteblock
 
-Web-App zum Mitschreiben der Punkte beim Kartenspiel Flip 7: https://frezgo.github.io/flip7/
+Web-App zum Mitschreiben der Punkte beim Kartenspiel Flip 7: https://flip7.sudwest.org/
 
 - Punkte pro Runde eintragen oder Karten antippen
 - Rangliste, Rundentabelle, Korrigieren, Archiv
