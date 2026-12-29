@@ -81,7 +81,7 @@ td button{width:100%;min-width:54px;font-weight:500}td .bust{color:var(--red)}td
 .opt{display:grid;gap:8px}.opt button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--row);border-radius:14px;padding:12px 14px}.opt b{font-weight:500}.opt small{display:block;color:var(--mut);font-size:14px}.opt span{flex:1}
 .opt i{flex:none;width:50px;height:30px;border-radius:15px;background:var(--off);position:relative}.opt i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.2,.8,.2,1)}.opt [aria-checked=true] i{background:var(--on)}.opt [aria-checked=true] i::after{transform:translateX(20px)}
 #up:not([hidden]){display:flex;align-items:center;gap:12px;margin-top:14px;margin-bottom:-4px}#up p{flex:1;font-weight:500}#up button{background:var(--sun);color:#141a3a;font-weight:700;padding:8px 16px}
-#msg{position:fixed;left:16px;right:16px;bottom:18px;margin:auto;max-width:420px;background:#141a3a;color:#fff;border-radius:12px;padding:12px 16px;text-align:center}
+#msg{position:fixed;left:16px;right:16px;bottom:18px;margin:auto;max-width:420px;background:#141a3a;color:#fff;border-radius:12px;padding:12px 16px;text-align:center}#msg button{color:var(--sun);font-weight:700;padding:0 10px;margin:-10px -8px -10px 8px}
 </style>
 <div class="in" id="up" hidden><p>Eine neue Version ist da.</p><button data-a="update" id="upgo">Jetzt laden</button></div>
 <main><div class="in" id="app"></div></main>
@@ -115,7 +115,7 @@ dialog.out{animation:down .2s ease-in forwards;pointer-events:none}dialog.out::b
 <script>
 {
 /* Bei jeder Änderung an dieser Datei hochzählen, daran erkennt die App eine neue Fassung */
-const VER='2026-12-29.1';
+const VER='2026-12-29.2';
 const $=i=>document.getElementById(i),KEY='flip7-block-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#5b6475','#8a5a2b','#8f6b00','#d6245c','#1b7a63','#2b8a3e','#a8329e','#c9400c','#5a7300','#6741d9','#c92a2a','#1971c2','#343a56'];
@@ -234,7 +234,18 @@ async function restore(f){
 
 const sorted=()=>Object.values(games).sort((a,b)=>b.created-a.created);
 const running=()=>sorted().find(g=>!state(g).won);
-let mt;function say(t){const m=$('msg');m.textContent=t;m.hidden=false;clearTimeout(mt);mt=setTimeout(()=>m.hidden=true,3500)}
+let mt;function say(t,back){const m=$('msg');old=back||null;m.textContent=t;if(back){const b=document.createElement('button');b.id='oops';b.dataset.a='oops';b.textContent='Rückgängig';m.append(b)}m.hidden=false;clearTimeout(mt);mt=setTimeout(hush,back?7000:3500)}
+function hush(){$('msg').hidden=true;old=null}
+/* Rückgängig: Stand vor dem letzten Tipp. Nur bei Tipps, die etwas verändern oder löschen, was sich nicht mit demselben Knopf zurückholen lässt. */
+let old=null;
+const data=()=>JSON.stringify({games,regs,gid:S.gid});
+const UNDO={commit:'Runde gespeichert.',undo:'Runde ist wieder offen.',next:'Eintrag geändert.',close:'Eintrag geändert.',bust:'Verzockt eingetragen.',again:'Revanche gestartet.',del:'Spiel gelöscht.',drop:'Stammspieler gelöscht.',join:'Zusammengelegt.',
+  pbust:(b,x)=>{const d=x.games[S.gid].draft[b.dataset.p];return d&&!d.b&&typed(entry(d))!==''?'Zahl gelöscht.':d&&d.b?'':null}};
+function tap(b){
+  const a=b.dataset.a,was=data(),sheet=S.sheet&&S.sheet.was,now=S.sheet&&S.sheet.r<0;act[a](b);if(a==='oops')return;
+  if(S.sheet&&a==='open')S.sheet.was=was;
+  const from=/^(next|bust|close)$/.test(a)?sheet||was:was;if(!UNDO[a]||from===data()||now&&a!=='bust'){if(was!==data())hush();return}
+  const u=UNDO[a],t=typeof u==='string'?u:u(b,JSON.parse(from));if(t)say(t,from);else hush()}
 function newSetup(from){S.setup={edit:null,mode:from?from.mode:'p',target:from?from.target:200,p:from?from.players.map(p=>({id:rid('p'),name:p.name,sp:p.sp})):[0,1,2].map(()=>({id:rid('p'),name:''}))}}
 
 const fan=a=>'<div class="fan" aria-hidden="true">'+a.map((n,i)=>`<i style="color:${COL[n]};transform:rotate(${(i-(a.length-1)/2)*6.5}deg)">${n}</i>`).join('')+'</div>';
@@ -499,6 +510,11 @@ const act={
     if(opt[k]&&k!=='wach'){const o=opt;opt={ton:k==='ton',vib:k==='vib'};fx('f7');opt=o}},
   /* Angefangene Aufstellung über das Neuladen retten */
   update(){try{if(S.view==='setup'&&S.setup)sessionStorage.setItem(KEY+'-setup',JSON.stringify(S.setup))}catch{}location.reload()},
+  oops(){
+    if(!old)return;const d=JSON.parse(old),now=games;hush();games={};
+    for(const g of Object.values(d.games)){const n=norm(g);if(!n)continue;games[n.id]=n;delete gone[n.id];if(JSON.stringify(now[n.id])!==JSON.stringify(n)){n.updated=Math.max(Date.now(),n.updated+1);dirty[n.id]=1}}
+    for(const id in now)if(!games[id]){delete dirty[id];gone[id]=1}
+    regs=d.regs.map(reg).filter(Boolean);S.sheet=null;S.gid=d.gid;touched=true;keepRegs();local()},
   stat(b){S.stat=S.stat===b.dataset.s?null:b.dataset.s},
   chip(b){const r=regs.find(r=>r.id===b.dataset.r),p=S.setup.p,i=seat(r);
     if(i>=0){p.splice(i,1);if(!p.length)p.push({id:rid('p'),name:''});return}
@@ -507,7 +523,7 @@ const act={
   tint(b){regs.find(r=>r.id===b.dataset.r).c=+b.dataset.c;keepRegs()},
   sym(b){regs.find(r=>r.id===b.dataset.r).s=b.dataset.s;keepRegs()},
   drop(b){const id=b.dataset.r;if(arm!==id){arm=id;return}arm='';regs=regs.filter(r=>r.id!==id);keepRegs()},
-  join(b){const a=regs.find(r=>r.id===b.dataset.x),y=b.dataset.y;regs=regs.filter(r=>r.id!==y);for(const g of gamesOf(y))for(const p of g.players)if(p.sp===y)p.sp=a.id;rename(a,a.name);say('Zusammengelegt: '+a.name)},
+  join(b){const a=regs.find(r=>r.id===b.dataset.x),y=b.dataset.y;regs=regs.filter(r=>r.id!==y);for(const g of gamesOf(y))for(const p of g.players)if(p.sp===y)p.sp=a.id;rename(a,a.name)},
   apart(b){regs.find(r=>r.id===b.dataset.x).n.push(b.dataset.y);keepRegs()},
   up(b){const p=S.setup.p,i=+b.dataset.i;[p[i-1],p[i]]=[p[i],p[i-1]]},
   rm(b){S.setup.p.splice(+b.dataset.i,1)},
@@ -535,7 +551,7 @@ const act={
   x2(){const e=rec(true),clr=e.b||e.man!==null;e.f=e.b=false;e.man=null;e.x=clr||!e.x;save(games[S.gid])},
   bust(){const e=rec(true);if(e.b){e.b=false;save(games[S.gid]);return}e.b=true;e.f=false;e.man=null;act.next()},
   commit(){const g=games[S.gid];if(g.players.some(p=>!has(g.draft[p.id])))return;g.rounds.push(g.draft);g.draft={};save(g);scrollTo(0,0)},
-  undo(){const g=games[S.gid];if(!g.rounds.length)return;g.draft=g.rounds.pop();save(g);say('Runde ist wieder offen.');scrollTo(0,0)},
+  undo(){const g=games[S.gid];if(!g.rounds.length)return;g.draft=g.rounds.pop();save(g);scrollTo(0,0)},
   again(){const o=games[S.gid],g={id:rid('g'),created:Date.now(),updated:0,target:o.target,mode:o.mode,players:o.players.map(p=>({...p})),rounds:[],draft:{}};games[g.id]=g;save(g);S.gid=g.id;scrollTo(0,0)},
   show(b){S.gid=b.dataset.g;S.view='spiel';scrollTo(0,0)},
   backup(){backup()},
@@ -544,11 +560,11 @@ const act={
   install(){const i=inst;inst=null;if(i)i.prompt()},
   del(b){const id=b.dataset.g;if(arm!==id){arm=id;return}arm='';delete games[id];delete dirty[id];gone[id]=1;if(S.gid===id)S.gid=null;touched=true;local();push()}
 };
-document.addEventListener('click',e=>{if(e.target===$('dlg')){S.sheet=null;draw();return}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;did={a:b.dataset.a,id:b.id,p:b.dataset.p,on:b.getAttribute('aria-pressed')==='false'};act[b.dataset.a](b);draw()});
+document.addEventListener('click',e=>{if(e.target===$('dlg')){S.sheet=null;draw();return}const b=e.target.closest('[data-a]');if(!b||b.disabled)return;did={a:b.dataset.a,id:b.id,p:b.dataset.p,on:b.getAttribute('aria-pressed')==='false'};tap(b);draw()});
 /* Kartenfächer: Antippen lässt eine Karte hüpfen */
 document.addEventListener('click',e=>{const c=e.target.closest('.fan i');if(!c)return;const t=c.style.transform;mv(c,[{transform:t},{transform:t+' translateY(-26px) rotateY(180deg)'},{transform:t+' rotateY(360deg)'}],650,{easing:'ease-in-out'})});
 document.addEventListener('touchstart',()=>{},{passive:true});
-document.addEventListener('input',e=>{const t=e.target;
+document.addEventListener('input',e=>{const t=e.target;if(old)hush();
   if(t.id==='goal'){S.setup.target=t.value;touched=true}
   else if(t.id.startsWith('nm-')){const p=S.setup.p[+t.dataset.i];p.name=t.value;delete p.sp;touched=true;for(const r of regs)$('ch-'+r.id).setAttribute('aria-pressed',seat(r)>=0)}
   else if(t.id.startsWith('pt-')){const g=games[S.gid],id=t.dataset.p,v=t.value.replace(/\D/g,'').slice(0,3);if(v!==t.value)t.value=v;g.draft[id]={...blank(),man:v===''?null:+v,f:f7(g.draft[id])};save(g);live(g,id)}
