@@ -119,7 +119,7 @@ const MOD=[2,4,6,8,10],rid=p=>p+Date.now().toString(36)+Math.random().toString(3
 let games={},dirty={},gone={},db=null,busy=false,timer=0,touched=false,warned=false,full=false,late=false,auto=false,arm='';
 try{auto=localStorage.getItem(KEY+'-sort')==='1'}catch{}
 /* Einstellungen gelten für dieses Gerät und stehen nicht in der Sicherung */
-let opt={wach:true};
+let opt={wach:true,ton:false,vib:false};
 try{const o=JSON.parse(localStorage.getItem(KEY+'-opt')||'{}');for(const k in opt)if(typeof o[k]==='boolean')opt[k]=o[k]}catch{}
 let S={view:'setup',gid:null,setup:null,sheet:null};
 
@@ -360,11 +360,13 @@ function vList(){
   ${inst?'<div class="two"><button class="main" data-a="install" id="install">Als App installieren</button></div>':''}`}
 
 /* Einstellungen: nur zeigen, was der Browser auch kann */
-const OPT=[['wach','Bildschirm bleibt an','Solange ein laufendes Spiel offen ist','wakeLock'in navigator]];
+const OPT=[['wach','Bildschirm bleibt an','Solange ein laufendes Spiel offen ist','wakeLock'in navigator],
+  ['ton','Töne','Bei Verzockt, Flip 7 und Sieg',!!(window.AudioContext||window.webkitAudioContext)],
+  ['vib','Vibration','Bei Verzockt, Flip 7 und Sieg','vibrate'in navigator&&matchMedia('(pointer:coarse)').matches]];
 function vOpt(){
   head('Einstellungen','Für dieses Gerät und eure Stammspieler.');
   const l=OPT.filter(o=>o[3]);
-  $('app').innerHTML=l.length?`<div class="opt">${l.map(([k,t,x])=>`<button role="switch" data-a="opt" data-o="${k}" id="o-${k}" aria-checked="${opt[k]}"><span><b>${t}</b><small>${x}</small></span><i></i></button>`).join('')}</div>`:'<p>Dieser Browser kann den Bildschirm nicht anlassen.'+(isSecureContext?'':' Dafür muss die Seite über https geöffnet sein.')+'</p>';
+  $('app').innerHTML=`<div class="opt">${l.map(([k,t,x])=>`<button role="switch" data-a="opt" data-o="${k}" id="o-${k}" aria-checked="${opt[k]}"><span><b>${t}</b><small>${x}</small></span><i></i></button>`).join('')}</div>${OPT[0][3]?'':'<p class="note">Dieser Browser kann den Bildschirm nicht anlassen.'+(isSecureContext?'':' Dafür muss die Seite über https geöffnet sein.')+'</p>'}`;
   $('app').innerHTML+=`<h2>Stammspieler</h2>${ask()}${regs.length?`<ul class="set reg">${regs.map(r=>`<li data-k="${r.id}"><button class="face" data-a="pick" data-r="${r.id}" id="pk-${r.id}" aria-expanded="${S.pick===r.id}" aria-label="Farbe und Symbol von ${esc(r.name)}">${face(r)}</button><input id="rg-${r.id}" data-r="${r.id}" maxlength="20" autocomplete="off" enterkeyhint="done" aria-label="Name" value="${esc(r.name)}"><button class="del" data-a="drop" data-r="${r.id}" id="dr-${r.id}">${arm===r.id?'Wirklich?':'Löschen'}</button></li>${S.pick===r.id?`<li class="pick">${[...Array(8).keys()].map(i=>`<button data-a="tint" data-r="${r.id}" data-c="${i}" id="ti${i}" aria-label="Farbe ${i+1}" aria-pressed="${r.c===i}"><span class="av" style="--a:var(--p${i})"></span></button>`).join('')}${['',...SYM].map((x,i)=>`<button data-a="sym" data-r="${r.id}" data-s="${x}" id="sy${i}" aria-label="${x||'Anfangsbuchstabe'}" aria-pressed="${r.s===x}">${x||esc([...r.name][0].toUpperCase())}</button>`).join('')}</li>`:''}`).join('')}</ul><p class="note">Auf das runde Zeichen tippen für Farbe und Symbol. Beim Löschen bleiben alle Spiele erhalten.</p>`:'<p>Wer ein Spiel mitspielt, steht danach hier und lässt sich beim nächsten Mal antippen.</p>'}`}
 
 /* Bildschirm anlassen, solange ein laufendes Spiel offen ist. Beim Verstecken der Seite gibt der Browser die Sperre selbst frei. */
@@ -376,6 +378,24 @@ async function awake(){
   if(lock)return;asking=true;
   try{const l=await navigator.wakeLock.request('screen');lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null})}catch{}
   asking=false;if(lock&&!need())awake()}
+
+/* Töne entstehen im Browser: [Tonhöhe, Beginn, Dauer, Endhöhe]. Vibration als Muster in Millisekunden. */
+const FX={bust:[[[330,0,.16,240],[220,.17,.4,95]],[70,50,160]],f7:[[523,659,784,1047].map((f,i)=>[f,i*.09,.22]),[40,40,40,40,90]],
+  win:[[[523,0,.16],[523,.17,.1],[659,.29,.16],[784,.46,.16],[1047,.64,.6],[784,.64,.6],[659,.64,.6]],[80,60,80,60,300]]};
+let ac=null;
+async function fx(k){
+  const[t,v]=FX[k];
+  if(opt.vib&&navigator.vibrate)try{navigator.vibrate(v)}catch{}
+  if(!opt.ton)return;
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')await ac.resume();
+    const now=ac.currentTime+.02;for(const[f,at,len,to]of t){const o=ac.createOscillator(),a=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f,now+at);if(to)o.frequency.exponentialRampToValueAtTime(to,now+at+len);
+      a.gain.setValueAtTime(.0001,now+at);a.gain.exponentialRampToValueAtTime(.22,now+at+.015);a.gain.exponentialRampToValueAtTime(.0001,now+at+len);o.connect(a).connect(ac.destination);o.start(now+at);o.stop(now+at+len+.03)}}catch{}}
+/* Welcher Moment war das gerade? d ist der letzte Klick, o und n der Stand davor und danach */
+function cheer(o,n,d){
+  if(!o||n.view!=='spiel'||o.view!=='spiel'||o.gid!==n.gid)return;
+  if(n.won&&!o.won)fx('win');
+  else if(d&&d.on&&/^p?bust$/.test(d.a))fx('bust');
+  else if(d&&(d.on&&/^(pf|f15)$/.test(d.a)||d.a==='card'&&n.f7&&!o.f7))fx('f7')}
 
 const rec=(make)=>{const g=games[S.gid],{r,p}=S.sheet,o=r<0?g.draft:g.rounds[r];if(!o[p]&&make)o[p]=blank();return o[p]||blank()};
 function readout(){
@@ -421,7 +441,7 @@ function stand(){
   if(S.view==='spiel'){const g=games[S.gid],s=state(g);o.n=g.rounds.length;o.won=!!s.won;g.players.forEach((p,i)=>{const w=Math.min(1,s.t[i]/g.target);o.t[p.id]=s.t[i];o.b[p.id]=[w,Math.min(1,w+pts(g.draft[p.id])/g.target)]});o.dis=!$('commit')||$('commit').disabled;o.f7=!!S.sheet&&flip(rec())}
   return o}
 function play(was){
-  const o=last,n=last=stand(),d=did;did=null;
+  const o=last,n=last=stand(),d=did;did=null;cheer(o,n,d);
   const rows=[...document.querySelectorAll('#app [data-k]')],h=document.querySelector('header h1');
   if(!o||o.view!==n.view||n.view==='spiel'&&o.gid!==n.gid){
     deal();mv(h,[{transform:'translateY(14px)',opacity:0},{transform:'none',opacity:1}],380,{easing:OUT});
@@ -468,7 +488,9 @@ function draw(keep){
 
 const act={
   nav(b){const v=b.dataset.v;arm='';if(v==='neu'){newSetup(sorted()[0]);S.view='setup'}else if(v==='spiel'){const g=games[S.gid]||running();if(!g){say('Es läuft gerade kein Spiel.');return}S.gid=g.id;S.view='spiel'}else S.view=v;scrollTo(0,0)},
-  opt(b){const k=b.dataset.o;opt[k]=!opt[k];try{localStorage.setItem(KEY+'-opt',JSON.stringify(opt))}catch{}},
+  opt(b){const k=b.dataset.o;opt[k]=!opt[k];try{localStorage.setItem(KEY+'-opt',JSON.stringify(opt))}catch{}
+    /* Kostprobe beim Einschalten */
+    if(opt[k]&&k!=='wach'){const o=opt;opt={ton:k==='ton',vib:k==='vib'};fx('f7');opt=o}},
   stat(b){S.stat=S.stat===b.dataset.s?null:b.dataset.s},
   chip(b){const r=regs.find(r=>r.id===b.dataset.r),p=S.setup.p,i=seat(r);
     if(i>=0){p.splice(i,1);if(!p.length)p.push({id:rid('p'),name:''});return}
