@@ -10,8 +10,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{color-scheme:light;--sun:#ffd83d;--bg:#ffe1eb;--ink:#141a3a;--mut:#5a4a63;--row:#fff;--line:#f3bfd0;--blue:#2447d8;--edge:#1731a0;--btn:#2447d8;--btnink:#fff;--bar:#2447d8;--red:#c2183a;--tab:#fff;--tabink:#1b36ad;--card:#fff;--sheet:#2447d8;--sin:#1b36ad;--sline:#9db0ff;--soft:#d5ddff;--sbtn:#fff;--sbtnink:#1b36ad;--bust:#ffd9df;--bustink:#a30f2d;--gold:#ffd21f;--silver:#cfd6e4;--bronze:#eba06a;--off:#8d8399;--on:#1b7a3a}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1433;--ink:#f0f2ff;--mut:#aeb6e0;--row:#1a2350;--line:#35427f;--blue:#18245f;--edge:#0c1338;--btn:#ffb3cb;--btnink:#141a3a;--bar:#ff8fb3;--red:#ff9aa9;--tab:#ffb3cb;--tabink:#141a3a;--card:#e4e8f8;--sheet:#18235a;--sin:#0f1740;--sline:#5063b5;--soft:#b9c3f2;--sbtn:#ffb3cb;--sbtnink:#141a3a;--bust:#4d1b38;--bustink:#ffb3c0;--gold:#e8bb1c;--silver:#aeb8cd;--bronze:#cd8552;--off:#5a659c;--on:#2f9e55}}
+:root{color-scheme:light;--sun:#ffd83d;--bg:#ffe1eb;--ink:#141a3a;--mut:#5a4a63;--row:#fff;--line:#f3bfd0;--blue:#2447d8;--edge:#1731a0;--btn:#2447d8;--btnink:#fff;--bar:#2447d8;--red:#c2183a;--tab:#fff;--tabink:#1b36ad;--card:#fff;--sheet:#2447d8;--sin:#1b36ad;--sline:#9db0ff;--soft:#d5ddff;--sbtn:#fff;--sbtnink:#1b36ad;--bust:#ffd9df;--bustink:#a30f2d;--gold:#ffd21f;--silver:#cfd6e4;--bronze:#eba06a;--off:#8d8399;--on:#1b7a3a;--pw:#fff;--p0:#257de0;--p1:#f47230;--p2:#00b894;--p3:#f2a600;--p4:#ee7fac;--p5:#008a17;--p6:#6a4ce2;--p7:#ec4647}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1433;--ink:#f0f2ff;--mut:#aeb6e0;--row:#1a2350;--line:#35427f;--blue:#18245f;--edge:#0c1338;--btn:#ffb3cb;--btnink:#141a3a;--bar:#ff8fb3;--red:#ff9aa9;--tab:#ffb3cb;--tabink:#141a3a;--card:#e4e8f8;--sheet:#18235a;--sin:#0f1740;--sline:#5063b5;--soft:#b9c3f2;--sbtn:#ffb3cb;--sbtnink:#141a3a;--bust:#4d1b38;--bustink:#ffb3c0;--gold:#e8bb1c;--silver:#aeb8cd;--bronze:#cd8552;--off:#5a659c;--on:#2f9e55;--pw:#141a3a;--p0:#338ced;--p1:#e76624;--p2:#00a888;--p3:#d28e05;--p4:#e24d8b;--p5:#0aac23;--p6:#9887ef;--p7:#eb6263}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}button{transition:transform .18s cubic-bezier(.34,1.56,.64,1);cursor:pointer;border:0;min-height:44px;border-radius:12px;background:none;touch-action:manipulation}
@@ -55,6 +55,13 @@ main{padding:18px 0 48px}
 .pl .pt button{display:block;width:44px;height:48px;padding:0;text-align:center;border-radius:11px;background:var(--bg);color:var(--red);font-size:18px}.pl .pt button[aria-pressed=true]{background:#c2183a;color:#fff}.pl .pt .plus{color:var(--ink);font-size:16px;font-weight:700}.pl .pt .plus[aria-pressed=true]{background:var(--sun);color:#141a3a}.pl .r1 .plus[aria-pressed=true]{background:#141a3a;color:var(--pc)}
 .pt .tot{min-width:0;font-size:26px;text-align:left}.pt b{font-size:17px}
 .seg{display:flex;gap:4px;background:var(--row);border-radius:14px;padding:4px;margin-bottom:18px}.seg.sort{margin:14px 0 0}.seg button{flex:1;font-weight:500;padding:6px}.seg button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+/* Stammspieler: Farbe und Symbol */
+.av{flex:none;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;background:var(--a,var(--off));color:var(--ai,#fff);font-weight:700;font-size:15px;line-height:1}
+.rk .av{width:22px;height:22px;font-size:12px}.pl .rk:has(.av){height:50px;align-content:center;gap:3px;line-height:1;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.chips button{display:flex;align-items:center;gap:8px;max-width:100%;padding:5px 14px 5px 7px;border-radius:22px;background:var(--row);font-weight:500;overflow-wrap:anywhere;text-align:left}.chips button[aria-pressed=true]{background:var(--btn);color:var(--btnink)}
+.reg button.face{width:48px;height:50px;flex:none;border-radius:12px;background:var(--row);padding:0}.reg .del{color:var(--red);font-weight:500;font-size:14px;padding:0 6px}
+.reg .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;background:var(--row);border-radius:14px;padding:8px}.pick button{display:grid;place-items:center;padding:0;font-size:22px}.pick button[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--ink)}
+.ask{background:var(--row);border-radius:14px;padding:14px;margin-bottom:18px}
 /* Plätze: Gold, Silber, Bronze */
 .pl .r1{--pc:var(--gold)}.pl .r2{--pc:var(--silver)}.pl .r3{--pc:var(--bronze)}
 .pl .r1,.pl .r2,.pl .r3{background:var(--pc);color:#141a3a;--ink:#141a3a;--mut:#322a45;--bg:#ffffffb8;--bar:#141a3a;--line:#141a3a40;--red:#a30f2d}
@@ -133,9 +140,10 @@ const nums=(a,ok)=>[...new Set(Array.isArray(a)?a.map(Number):[])].filter(n=>ok.
 const ALL=[...Array(13).keys()];
 function entry(e){e=e||{};const man=e.man===null||e.man===undefined||!isFinite(e.man)?null:Math.max(0,Math.min(999,Math.round(+e.man)));
   return{c:nums(e.c,ALL).slice(0,7),m:nums(e.m,MOD),x:!!e.x,b:!!e.b,man,ok:!!e.ok,...(typeof e.f==='boolean'?{f:e.f}:{})}}
+const ID=/^[\w-]{1,40}$/;
 function norm(g){
   if(!g||!/^[\w-]{1,40}$/.test(g.id)||!Array.isArray(g.players))return null;
-  const players=g.players.filter(p=>p&&/^[\w-]{1,40}$/.test(p.id)).map(p=>({id:p.id,name:String(p.name).slice(0,20)}));
+  const players=g.players.filter(p=>p&&/^[\w-]{1,40}$/.test(p.id)).map(p=>({id:p.id,name:String(p.name).slice(0,20),...(ID.test(p.sp)?{sp:p.sp}:{})}));
   if(!players.length)return null;
   const round=r=>{const o={};for(const p of players)if(r&&r[p.id])o[p.id]=entry(r[p.id]);return o};
   return{id:g.id,created:+g.created||0,updated:+g.updated||0,target:+g.target||200,mode:g.mode==='k'?'k':'p',players,rounds:(Array.isArray(g.rounds)?g.rounds:[]).map(round),draft:round(g.draft)}}
@@ -167,29 +175,66 @@ function merge(snap){
   if(document.activeElement&&document.activeElement.id.startsWith('pt-')){late=true;return}
   if(S.view!=='setup')draw(document.activeElement&&document.activeElement.id==='man')}
 
+/* Stammspieler: { id, name, c: Farbe 0 bis 7, s: Symbol oder '', n: [Kennungen, die ausdrücklich jemand anderes sind] }.
+   Im Spiel zeigt players[].sp darauf. Gelöschte Stammspieler lassen den Verweis stehen, die Spiele bleiben ganz. */
+const RK=KEY+'-spieler',SYM=['🦊','🐸','🐼','🦁','🐙','🦄','🐝','🐢','🦉','🐧','🦖','🐳','🐱','🐶','🍀','🍕','⚡','🔥','🌙','⭐','🎲','🚀','👑','🎸'];
+let regs=[];
+const reg=r=>r&&ID.test(r.id)&&String(r.name||'').trim()?{id:r.id,name:String(r.name).trim().slice(0,20),c:r.c>=0&&r.c<8?Math.floor(r.c):0,s:SYM.includes(r.s)?r.s:'',n:Array.isArray(r.n)?r.n.filter(x=>ID.test(x)):[]}:null;
+const who=p=>regs.find(r=>r.id===p.sp);
+const face=r=>r?`<span class="av" aria-hidden="true" style="--a:var(--p${r.c});--ai:${[0,5,6,7].includes(r.c)?'var(--pw)':'#141a3a'}">${r.s||esc([...r.name][0].toUpperCase())}</span>`:'';
+function keepRegs(){try{localStorage.setItem(RK,JSON.stringify(regs))}catch{}}
+function mk(name){
+  const use=i=>regs.filter(r=>r.c===i).length,c=[...Array(8).keys()].sort((a,b)=>use(a)-use(b)||a-b)[0];
+  /* War der Name schon einmal Stammspieler, lebt die alte Kennung samt Statistik wieder auf */
+  let id=rid('s');for(const g of Object.values(games))for(const p of g.players)if(p.sp&&p.name===name&&!who(p))id=p.sp;
+  const r={id,name,c,s:'',n:[]};regs.push(r);return r}
+/* Spieler eines Spiels über den gleichen Namen zuordnen */
+function tie(g,make){
+  const used=new Set(g.players.map(p=>p.sp));
+  for(const p of g.players){if(p.sp)continue;const name=p.name.trim();if(!name)continue;
+    let r=regs.find(r=>r.name===name);if(!r&&make)r=mk(name);
+    if(r&&!used.has(r.id)){p.sp=r.id;used.add(r.id)}}}
+function loadRegs(){
+  let d=null;try{d=JSON.parse(localStorage.getItem(RK))}catch{}
+  if(Array.isArray(d)){regs=d.map(reg).filter(Boolean);return}
+  regs=[];if(!Object.keys(games).length)return;
+  for(const g of Object.values(games).sort((a,b)=>a.created-b.created))tie(g,true);keepRegs();local()}
+const gamesOf=id=>Object.values(games).filter(g=>g.players.some(p=>p.sp===id));
+function rename(r,name){r.name=name;for(const g of gamesOf(r.id)){for(const p of g.players)if(p.sp===r.id)p.name=name;g.updated=Math.max(Date.now(),g.updated+1);dirty[g.id]=1}keepRegs();local()}
+/* Fast gleiche Namen („Anna“ und „anna “): nachfragen statt raten */
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f\s.]/g,'').toLowerCase();
+function twins(){for(const a of regs)for(const b of regs)if(a!==b&&plain(a.name)===plain(b.name)&&!a.n.includes(b.id)&&!b.n.includes(a.id)){
+  const x=gamesOf(a.id),y=gamesOf(b.id);if(!x.some(g=>y.includes(g)))return x.length>=y.length?[a,b]:[b,a]}return null}
+const ask=()=>{const t=twins();return t?`<div class="ask"><p>Sind „${esc(t[0].name)}“ und „${esc(t[1].name)}“ dieselbe Person?</p><div class="two"><button class="sub" data-a="join" data-x="${t[0].id}" data-y="${t[1].id}" id="join">Ja, zusammenlegen</button><button class="sub" data-a="apart" data-x="${t[0].id}" data-y="${t[1].id}" id="apart">Nein, zwei Personen</button></div></div>`:''};
+
 /* Sicherung als Datei */
 async function backup(){
   const d=new Date(),name=`flip7-sicherung-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
-  const text=JSON.stringify({app:'flip7-punkteblock',version:1,games:Object.values(games)},null,1),f=new File([text],name,{type:'application/json'});
+  const text=JSON.stringify({app:'flip7-punkteblock',version:1,games:Object.values(games),spieler:regs},null,1),f=new File([text],name,{type:'application/json'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==='AbortError')return}}
   const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);say('Sicherung gespeichert: '+name)}
 async function restore(f){
-  let l;try{const d=JSON.parse(await f.text());if(d.app!=='flip7-punkteblock')throw 0;l=d.games.map(norm).filter(Boolean)}catch{say('Das ist keine Sicherung aus dieser App.');return}
-  let n=0;for(const g of l){const o=games[g.id];if(o&&o.updated>=g.updated)continue;games[g.id]=g;dirty[g.id]=1;delete gone[g.id];n++}
+  let l,sp=[];try{const d=JSON.parse(await f.text());sp=(Array.isArray(d.spieler)?d.spieler:[]).map(reg).filter(Boolean);if(d.app!=='flip7-punkteblock')throw 0;l=d.games.map(norm).filter(Boolean)}catch{say('Das ist keine Sicherung aus dieser App.');return}
+  /* Gleicher Name auf beiden Geräten heißt gleiche Person */
+  const same={};for(const r of sp){if(regs.some(x=>x.id===r.id))continue;const o=regs.find(x=>x.name===r.name);if(o)same[r.id]=o.id;else regs.push(r)}
+  let n=0;for(const g of l){const o=games[g.id];if(o&&o.updated>=g.updated)continue;games[g.id]=g;dirty[g.id]=1;delete gone[g.id];n++;
+    for(const p of g.players){const to=same[p.sp];if(to&&!g.players.some(q=>q.sp===to))p.sp=to;const r=who(p);if(r)p.name=r.name}tie(g,true)}
+  keepRegs();
   touched=true;local();draw();say(n?n===1?'1 Spiel geladen.':n+' Spiele geladen.':'Alle Spiele aus der Sicherung sind schon da.')}
 
 const sorted=()=>Object.values(games).sort((a,b)=>b.created-a.created);
 const running=()=>sorted().find(g=>!state(g).won);
 let mt;function say(t){const m=$('msg');m.textContent=t;m.hidden=false;clearTimeout(mt);mt=setTimeout(()=>m.hidden=true,3500)}
-function newSetup(from){S.setup={edit:null,mode:from?from.mode:'p',target:from?from.target:200,p:from?from.players.map(p=>({id:rid('p'),name:p.name})):[0,1,2].map(()=>({id:rid('p'),name:''}))}}
+function newSetup(from){S.setup={edit:null,mode:from?from.mode:'p',target:from?from.target:200,p:from?from.players.map(p=>({id:rid('p'),name:p.name,sp:p.sp})):[0,1,2].map(()=>({id:rid('p'),name:''}))}}
 
 const fan=a=>'<div class="fan" aria-hidden="true">'+a.map((n,i)=>`<i style="color:${COL[n]};transform:rotate(${(i-(a.length-1)/2)*6.5}deg)">${n}</i>`).join('')+'</div>';
 function head(t,p,pic){$('head').innerHTML=`<nav>${[['spiel','Spiel'],['liste','Alle Spiele'],['neu','Neues Spiel']].map(([v,l])=>`<button data-a="nav" data-v="${v}" id="n-${v}" ${v===S.view||v==='neu'&&S.view==='setup'&&!S.setup.edit?'aria-current="page"':''}>${l}</button>`).join('')}<button data-a="nav" data-v="opt" id="n-opt" aria-label="Einstellungen" ${S.view==='opt'?'aria-current="page"':''}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button></nav>${pic||''}<h1>${t}</h1>${p?`<p>${p}</p>`:''}`}
 
+const seat=r=>S.setup.p.findIndex(p=>p.sp?p.sp===r.id:p.name.trim()===r.name);
 function vSetup(){
   const s=S.setup;
   head(s.edit?'Spieler und Ziel':'Flip 7 Punkteblock',s.edit?'Neue Spieler steigen mit 0 Punkten ein.':'Wer spielt mit? Tragt euch in Sitzreihenfolge ein.',s.edit?'':fan([1,3,5,7,8,10,12]));
-  $('app').innerHTML=`<ul class="set">${s.p.map((p,i)=>`<li data-k="${p.id}"><input id="nm-${p.id}" data-i="${i}" maxlength="20" autocomplete="off" placeholder="Spieler ${i+1}" aria-label="Name Spieler ${i+1}" value="${esc(p.name)}"><button class="ic" data-a="up" data-i="${i}" id="up-${p.id}" aria-label="Nach oben" ${i?'':'disabled style="opacity:.3"'}>↑</button><button class="ic" data-a="rm" data-i="${i}" id="rm-${p.id}" aria-label="Spieler entfernen">×</button></li>`).join('')}</ul>
+  $('app').innerHTML=`${regs.length?`<div class="chips" role="group" aria-label="Stammspieler antippen">${regs.map(r=>`<button data-a="chip" data-r="${r.id}" id="ch-${r.id}" aria-pressed="${seat(r)>=0}">${face(r)}${esc(r.name)}</button>`).join('')}</div>`:''}<ul class="set">${s.p.map((p,i)=>`<li data-k="${p.id}"><input id="nm-${p.id}" data-i="${i}" maxlength="20" autocomplete="off" placeholder="Spieler ${i+1}" aria-label="Name Spieler ${i+1}" value="${esc(p.name)}"><button class="ic" data-a="up" data-i="${i}" id="up-${p.id}" aria-label="Nach oben" ${i?'':'disabled style="opacity:.3"'}>↑</button><button class="ic" data-a="rm" data-i="${i}" id="rm-${p.id}" aria-label="Spieler entfernen">×</button></li>`).join('')}</ul>
   <div class="two"><button class="sub" data-a="addp" id="addp">Spieler hinzufügen</button></div>
   <label class="goal" for="goal">Gespielt wird bis <input id="goal" type="number" inputmode="numeric" min="10" max="9999" value="${esc(s.target)}"> Punkte</label>
   <div class="seg" role="group" aria-label="Art der Eingabe">${[['p','Punkte eintragen'],['k','Karten antippen']].map(([m,l])=>`<button data-a="mode" data-m="${m}" id="md-${m}" aria-pressed="${(s.mode||'p')===m}">${l}</button>`).join('')}</div>
@@ -206,7 +251,7 @@ function vGame(){
   if(s.won)head(`${esc(s.won.name)} gewinnt!`,`${s.max} Punkte nach ${n} ${n===1?'Runde':'Runden'}`,fan([12,11,10,9,8,7,6]));
   else head(`Runde ${n+1}`,s.hit?`Gleichstand mit ${s.max} Punkten: noch eine Runde!`:`${esc(giver.name)} gibt. Ziel: ${g.target} Punkte`);
   $('app').innerHTML=`<div class="pl">${order.map(i=>{
-    const p=g.players[i],t=s.t[i],e=g.draft[p.id],rank=1+s.t.filter(x=>x>t).length,rc=s.max&&rank<4?'r'+rank:'',rk=`<span class="rk" aria-label="Platz ${s.max?rank:'offen'}">${s.max?rank:'–'}</span>`,[c,v]=cell(e),w=Math.min(100,t/g.target*100),w2=Math.min(100-w,pts(e)/g.target*100);
+    const p=g.players[i],t=s.t[i],e=g.draft[p.id],rank=1+s.t.filter(x=>x>t).length,rc=s.max&&rank<4?'r'+rank:'',rk=`<span class="rk" aria-label="Platz ${s.max?rank:'offen'}">${s.max?rank:'–'}${face(who(p))}</span>`,[c,v]=cell(e),w=Math.min(100,t/g.target*100),w2=Math.min(100-w,pts(e)/g.target*100);
     if(g.mode==='p'&&!s.won)return `<div data-k="${p.id}" class="pt ${rc}">${rk}<div class="who"><b>${esc(p.name)}</b><span><span class="tot">${t}</span><small>${t>=g.target?'am Ziel':'noch '+(g.target-t)}</small></span></div><input id="pt-${p.id}" data-p="${p.id}" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="+" aria-label="Punkte für ${esc(p.name)}" value="${typed(e)}"><button data-a="pf" data-p="${p.id}" id="pf-${p.id}" class="plus" aria-pressed="${f7(e)}" aria-label="${esc(p.name)} hat Flip 7, 15 Punkte dazu">+15</button><button data-a="pbust" data-p="${p.id}" id="pb-${p.id}" aria-pressed="${!!e&&e.b}" aria-label="${esc(p.name)} hat verzockt">✕</button><span class="bar"><i class="soft" id="pw-${p.id}" style="transform:scaleX(${(w+w2)/100})"></i><i id="bw-${p.id}" style="transform:scaleX(${w/100})"></i></span></div>`;
     const lbl=s.won?'':`<span class="now ${c}">${c==='open'?'Karten':c==='bust'?'Verzockt':'+'+v}</span>`;
     return `<button data-k="${p.id}" id="p-${p.id}" class="${rc}" ${s.won?'disabled style="cursor:default"':`data-a="open" data-r="-1" data-p="${p.id}"`}>${rk}<b>${esc(p.name)}<small>${t>=g.target?'Ziel erreicht':'noch '+(g.target-t)}</small></b>${lbl||'<span></span>'}<span class="tot">${t}</span><span class="bar"><i class="soft" id="pw-${p.id}" style="transform:scaleX(${(w+w2)/100})"></i><i id="bw-${p.id}" style="transform:scaleX(${w/100})"></i></span></button>`}).join('')}</div>
@@ -219,7 +264,7 @@ function vList(){
   const all=sorted(),w={};for(const g of all){const x=state(g).won;if(x)w[x.name]=(w[x.name]||0)+1}
   const win=Object.entries(w).sort((a,b)=>b[1]-a[1]),top=win.length?win[0][1]:1;
   head('Alle Spiele',all.length?'':'Noch kein Spiel. Startet oben euer erstes.');
-  $('app').innerHTML=(win.length?`<h2 style="margin-top:0">Siege</h2><div class="wins">${win.map(([n,c])=>`<div><span>${esc(n)}</span><b>${c}</b><span class="bar"><i style="transform:scaleX(${c/top})"></i></span></div>`).join('')}</div><h2>Spiele</h2>`:'')+
+  $('app').innerHTML=ask()+(win.length?`<h2 style="margin-top:0">Siege</h2><div class="wins">${win.map(([n,c])=>`<div><span>${esc(n)}</span><b>${c}</b><span class="bar"><i style="transform:scaleX(${c/top})"></i></span></div>`).join('')}</div><h2>Spiele</h2>`:'')+
   `<div class="hist">${all.map(g=>{const s=state(g),d=new Date(g.created).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
     return`<div data-k="${g.id}"><button class="go" data-a="show" data-g="${g.id}" id="g-${g.id}"><b>${s.won?esc(s.won.name)+' gewinnt':'Läuft noch, Runde '+(g.rounds.length+1)}</b><small>${d}</small><small>${g.players.map((p,i)=>esc(p.name)+' '+s.t[i]).join(', ')}</small></button><button class="del" data-a="del" data-g="${g.id}" id="d-${g.id}">${arm===g.id?'Wirklich?':'Löschen'}</button></div>`}).join('')}</div>
   <h2>Sicherung</h2><p>Die Spielstände liegen im Browser dieses Geräts. Mit einer Sicherungsdatei nimmst du sie auf ein anderes Gerät mit.</p>
@@ -229,9 +274,10 @@ function vList(){
 /* Einstellungen: nur zeigen, was der Browser auch kann */
 const OPT=[['wach','Bildschirm bleibt an','Solange ein laufendes Spiel offen ist','wakeLock'in navigator]];
 function vOpt(){
-  head('Einstellungen','Gelten nur auf diesem Gerät.');
+  head('Einstellungen','Für dieses Gerät und eure Stammspieler.');
   const l=OPT.filter(o=>o[3]);
-  $('app').innerHTML=l.length?`<div class="opt">${l.map(([k,t,x])=>`<button role="switch" data-a="opt" data-o="${k}" id="o-${k}" aria-checked="${opt[k]}"><span><b>${t}</b><small>${x}</small></span><i></i></button>`).join('')}</div>`:'<p>Dieser Browser kann den Bildschirm nicht anlassen.'+(isSecureContext?'':' Dafür muss die Seite über https geöffnet sein.')+'</p>'}
+  $('app').innerHTML=l.length?`<div class="opt">${l.map(([k,t,x])=>`<button role="switch" data-a="opt" data-o="${k}" id="o-${k}" aria-checked="${opt[k]}"><span><b>${t}</b><small>${x}</small></span><i></i></button>`).join('')}</div>`:'<p>Dieser Browser kann den Bildschirm nicht anlassen.'+(isSecureContext?'':' Dafür muss die Seite über https geöffnet sein.')+'</p>';
+  $('app').innerHTML+=`<h2>Stammspieler</h2>${ask()}${regs.length?`<ul class="set reg">${regs.map(r=>`<li data-k="${r.id}"><button class="face" data-a="pick" data-r="${r.id}" id="pk-${r.id}" aria-expanded="${S.pick===r.id}" aria-label="Farbe und Symbol von ${esc(r.name)}">${face(r)}</button><input id="rg-${r.id}" data-r="${r.id}" maxlength="20" autocomplete="off" enterkeyhint="done" aria-label="Name" value="${esc(r.name)}"><button class="del" data-a="drop" data-r="${r.id}" id="dr-${r.id}">${arm===r.id?'Wirklich?':'Löschen'}</button></li>${S.pick===r.id?`<li class="pick">${[...Array(8).keys()].map(i=>`<button data-a="tint" data-r="${r.id}" data-c="${i}" id="ti${i}" aria-label="Farbe ${i+1}" aria-pressed="${r.c===i}"><span class="av" style="--a:var(--p${i})"></span></button>`).join('')}${['',...SYM].map((x,i)=>`<button data-a="sym" data-r="${r.id}" data-s="${x}" id="sy${i}" aria-label="${x||'Anfangsbuchstabe'}" aria-pressed="${r.s===x}">${x||esc([...r.name][0].toUpperCase())}</button>`).join('')}</li>`:''}`).join('')}</ul><p class="note">Auf das runde Zeichen tippen für Farbe und Symbol. Beim Löschen bleiben alle Spiele erhalten.</p>`:'<p>Wer ein Spiel mitspielt, steht danach hier und lässt sich beim nächsten Mal antippen.</p>'}`}
 
 /* Bildschirm anlassen, solange ein laufendes Spiel offen ist. Beim Verstecken der Seite gibt der Browser die Sperre selbst frei. */
 let lock=null,asking=false;
@@ -335,15 +381,27 @@ function draw(keep){
 const act={
   nav(b){const v=b.dataset.v;arm='';if(v==='neu'){newSetup(sorted()[0]);S.view='setup'}else if(v==='spiel'){const g=games[S.gid]||running();if(!g){say('Es läuft gerade kein Spiel.');return}S.gid=g.id;S.view='spiel'}else S.view=v;scrollTo(0,0)},
   opt(b){const k=b.dataset.o;opt[k]=!opt[k];try{localStorage.setItem(KEY+'-opt',JSON.stringify(opt))}catch{}},
+  chip(b){const r=regs.find(r=>r.id===b.dataset.r),p=S.setup.p,i=seat(r);
+    if(i>=0){p.splice(i,1);if(!p.length)p.push({id:rid('p'),name:''});return}
+    const e=p.find(x=>!x.name.trim());if(e){e.name=r.name;e.sp=r.id}else p.push({id:rid('p'),name:r.name,sp:r.id})},
+  pick(b){S.pick=S.pick===b.dataset.r?null:b.dataset.r},
+  tint(b){regs.find(r=>r.id===b.dataset.r).c=+b.dataset.c;keepRegs()},
+  sym(b){regs.find(r=>r.id===b.dataset.r).s=b.dataset.s;keepRegs()},
+  drop(b){const id=b.dataset.r;if(arm!==id){arm=id;return}arm='';regs=regs.filter(r=>r.id!==id);keepRegs()},
+  join(b){const a=regs.find(r=>r.id===b.dataset.x),y=b.dataset.y;regs=regs.filter(r=>r.id!==y);for(const g of gamesOf(y))for(const p of g.players)if(p.sp===y)p.sp=a.id;rename(a,a.name);say('Zusammengelegt: '+a.name)},
+  apart(b){regs.find(r=>r.id===b.dataset.x).n.push(b.dataset.y);keepRegs()},
   up(b){const p=S.setup.p,i=+b.dataset.i;[p[i-1],p[i]]=[p[i],p[i-1]]},
   rm(b){S.setup.p.splice(+b.dataset.i,1)},
   mode(b){S.setup.mode=b.dataset.m},
   addp(){const p={id:rid('p'),name:''};S.setup.p.push(p);setTimeout(()=>$('nm-'+p.id)&&$('nm-'+p.id).focus())},
-  start(){const s=S.setup,p=s.p.map(x=>({id:x.id,name:x.name.trim()})).filter(x=>x.name),t=Math.round(+s.target);
+  start(){const s=S.setup,p=s.p.map(x=>({id:x.id,name:x.name.trim(),...(x.sp?{sp:x.sp}:{})})).filter(x=>x.name),t=Math.round(+s.target);
     if(p.length<2){say('Bitte mindestens zwei Namen eintragen.');return}
     if(!(t>=10&&t<=9999)){say('Das Ziel muss zwischen 10 und 9999 liegen.');return}
-    let g;if(s.edit){g=games[s.edit];if(!g)return;g.players=p;g.target=t;g.mode=s.mode==='k'?'k':'p'}else{g={id:rid('g'),created:Date.now(),updated:0,target:t,mode:s.mode==='k'?'k':'p',players:p,rounds:[],draft:{}};games[g.id]=g}
-    save(g);S.gid=g.id;S.view='spiel';S.setup=null;scrollTo(0,0)},
+    let g;if(s.edit){g=games[s.edit];if(!g)return;
+      /* Tippfehler verbessert: den eben erst entstandenen Stammspieler umbenennen statt einen zweiten anzulegen */
+      for(const x of p){const o=g.players.find(q=>q.id===x.id),r=o&&!x.sp&&who(o);if(r&&!regs.some(q=>q.name===x.name)&&!p.some(q=>q.sp===r.id)&&gamesOf(r.id).length===1){r.name=x.name;x.sp=r.id}}
+      g.players=p;g.target=t;g.mode=s.mode==='k'?'k':'p'}else{g={id:rid('g'),created:Date.now(),updated:0,target:t,mode:s.mode==='k'?'k':'p',players:p,rounds:[],draft:{}};games[g.id]=g}
+    tie(g,true);keepRegs();save(g);S.gid=g.id;S.view='spiel';S.setup=null;scrollTo(0,0)},
   edit(){const g=games[S.gid];S.setup={edit:g.id,mode:g.mode,target:g.target,p:g.players.map(p=>({...p}))};S.view='setup';scrollTo(0,0)},
   open(b){S.sheet={r:+b.dataset.r,p:b.dataset.p}},
   pbust(b){const g=games[S.gid],id=b.dataset.p,was=g.draft[id]&&g.draft[id].b;g.draft[id]={...blank(),b:!was};save(g)},
@@ -372,11 +430,15 @@ document.addEventListener('click',e=>{const c=e.target.closest('.fan i');if(!c)r
 document.addEventListener('touchstart',()=>{},{passive:true});
 document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='goal'){S.setup.target=t.value;touched=true}
-  else if(t.id.startsWith('nm-')){S.setup.p[+t.dataset.i].name=t.value;touched=true}
+  else if(t.id.startsWith('nm-')){const p=S.setup.p[+t.dataset.i];p.name=t.value;delete p.sp;touched=true;for(const r of regs)$('ch-'+r.id).setAttribute('aria-pressed',seat(r)>=0)}
   else if(t.id.startsWith('pt-')){const g=games[S.gid],id=t.dataset.p,v=t.value.replace(/\D/g,'').slice(0,3);if(v!==t.value)t.value=v;g.draft[id]={...blank(),man:v===''?null:+v,f:f7(g.draft[id])};save(g);live(g,id)}
   else if(t.id==='man'){const r=rec(true),f=f7(r),old=!f&&!('f'in r);if(f)r.f=true;r.man=t.value===''?null:Math.max(0,Math.min(999,Math.round(+t.value)||0));r.b=false;if(r.man===null&&games[S.gid].mode==='p')Object.assign(r,blank(),{f});if(old)delete r.f;save(games[S.gid]);
     document.querySelectorAll('#sheet [aria-pressed]:not(#f15)').forEach(b=>b.setAttribute('aria-pressed','false'));if(r.man===null)draw();else draw(true)}});
+document.addEventListener('change',e=>{const t=e.target;if(!t.id.startsWith('rg-'))return;const r=regs.find(r=>r.id===t.dataset.r),n=t.value.trim();if(r&&n&&n!==r.name)rename(r,n);else if(r)t.value=r.name;
+  /* Erst nach dem Klick neu zeichnen, der das Feld verlassen hat */
+  setTimeout(()=>{const a=document.activeElement;if(S.view==='opt'&&!(a&&a.id.startsWith('rg-')))draw()},300)});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;
+  if(t.id&&t.id.startsWith('rg-')){t.blur();return}
   if(t.id&&t.id.startsWith('pt-')){e.preventDefault();const a=[...document.querySelectorAll('.pt input')],i=a.indexOf(t),n=[...a.slice(i+1),...a.slice(0,i)].find(x=>!x.value);n?n.focus():$('commit').focus()}
   else if(t.id==='man'){e.preventDefault();$('next').click()}
   else if(t.id&&t.id.startsWith('nm-')){e.preventDefault();const a=[...document.querySelectorAll('.set input')],n=a[a.indexOf(t)+1];n?n.focus():$('addp').click()}});
@@ -386,7 +448,8 @@ $('dlg').addEventListener('cancel',e=>{e.preventDefault();S.sheet=null;draw()});
 
 $('file').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)restore(f)});
 /* Zweiter Tab offen: dessen Änderungen übernehmen */
-addEventListener('storage',e=>{if(e.key!==KEY||!e.newValue)return;games={};load();if(S.gid&&!games[S.gid]){S.gid=null;S.sheet=null;if(S.view==='spiel')S.view='liste'}
+addEventListener('storage',e=>{if(e.key===RK&&e.newValue){loadRegs();return}
+  if(e.key!==KEY||!e.newValue)return;games={};load();if(S.gid&&!games[S.gid]){S.gid=null;S.sheet=null;if(S.view==='spiel')S.view='liste'}
   const a=document.activeElement;if(a&&a.id.startsWith('pt-'))late=true;else if(S.view!=='setup')draw(a&&a.id==='man')});
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(S.view==='liste')draw()});
 addEventListener('appinstalled',()=>{inst=null;if(S.view==='liste')draw()});
@@ -395,7 +458,7 @@ if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))navigator.ser
 async function sync(){try{if(!window.claude||!claude.use)return;const d=await claude.use('db');if(!d)return;db=d;push();
   d.collection('spiele').onSnapshot(merge,()=>{})}catch{}}
 function boot(d){
-  load();const r=running();if(r){S.view='spiel';S.gid=r.id}
+  load();loadRegs();const r=running();if(r){S.view='spiel';S.gid=r.id}
   if(d&&d.S){S=d.S;touched=true}
   draw();sync();if(Object.keys(games).length)keep()}
 const hot=window.claude&&claude.hot;
