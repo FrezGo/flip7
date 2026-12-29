@@ -366,7 +366,7 @@ const OPT=[['wach','Bildschirm bleibt an','Solange ein laufendes Spiel offen ist
 function vOpt(){
   head('Einstellungen','Für dieses Gerät und eure Stammspieler.');
   const l=OPT.filter(o=>o[3]);
-  $('app').innerHTML=`<div class="opt">${l.map(([k,t,x])=>`<button role="switch" data-a="opt" data-o="${k}" id="o-${k}" aria-checked="${opt[k]}"><span><b>${t}</b><small>${x}</small></span><i></i></button>`).join('')}</div>${OPT[0][3]?'':'<p class="note">Dieser Browser kann den Bildschirm nicht anlassen.'+(isSecureContext?'':' Dafür muss die Seite über https geöffnet sein.')+'</p>'}`;
+  $('app').innerHTML=`<div class="opt">${l.map(([k,t,x])=>`<button role="switch" data-a="opt" data-o="${k}" id="o-${k}" aria-checked="${opt[k]}"><span><b>${t}</b><small>${x}</small></span><i></i></button>`).join('')}</div>${OPT[0][3]?'':'<p class="note">Dieser Browser kann den Bildschirm nicht anlassen.'+(isSecureContext?'':' Dafür muss die Seite über https geöffnet sein.')+'</p>'}${OPT[2][3]?opt.vib?'<p class="note" id="vibtip">Nichts gespürt? Dann bremst meist das Handy: Lautlos, „Nicht stören“ und Energiesparen ausschalten und in den Android-Einstellungen nach „Vibration“ suchen. Dort müssen Vibration und Berührungsfeedback an sein.</p>':'':/Android/.test(navigator.userAgent)?'<p class="note">Dieser Browser kann nicht vibrieren. Mit Chrome geht es, die Spielstände nimmst du mit der Sicherungsdatei mit.</p>':''}`;
   $('app').innerHTML+=`<h2>Stammspieler</h2>${ask()}${regs.length?`<ul class="set reg">${regs.map(r=>`<li data-k="${r.id}"><button class="face" data-a="pick" data-r="${r.id}" id="pk-${r.id}" aria-expanded="${S.pick===r.id}" aria-label="Farbe und Symbol von ${esc(r.name)}">${face(r)}</button><input id="rg-${r.id}" data-r="${r.id}" maxlength="20" autocomplete="off" enterkeyhint="done" aria-label="Name" value="${esc(r.name)}"><button class="del" data-a="drop" data-r="${r.id}" id="dr-${r.id}">${arm===r.id?'Wirklich?':'Löschen'}</button></li>${S.pick===r.id?`<li class="pick">${[...Array(8).keys()].map(i=>`<button data-a="tint" data-r="${r.id}" data-c="${i}" id="ti${i}" aria-label="Farbe ${i+1}" aria-pressed="${r.c===i}"><span class="av" style="--a:var(--p${i})"></span></button>`).join('')}${['',...SYM].map((x,i)=>`<button data-a="sym" data-r="${r.id}" data-s="${x}" id="sy${i}" aria-label="${x||'Anfangsbuchstabe'}" aria-pressed="${r.s===x}">${x||esc([...r.name][0].toUpperCase())}</button>`).join('')}</li>`:''}`).join('')}</ul><p class="note">Auf das runde Zeichen tippen für Farbe und Symbol. Beim Löschen bleiben alle Spiele erhalten.</p>`:'<p>Wer ein Spiel mitspielt, steht danach hier und lässt sich beim nächsten Mal antippen.</p>'}`}
 
 /* Bildschirm anlassen, solange ein laufendes Spiel offen ist. Beim Verstecken der Seite gibt der Browser die Sperre selbst frei. */
@@ -380,8 +380,8 @@ async function awake(){
   asking=false;if(lock&&!need())awake()}
 
 /* Töne entstehen im Browser: [Tonhöhe, Beginn, Dauer, Endhöhe]. Vibration als Muster in Millisekunden. */
-const FX={bust:[[[330,0,.16,240],[220,.17,.4,95]],[70,50,160]],f7:[[523,659,784,1047].map((f,i)=>[f,i*.09,.22]),[40,40,40,40,90]],
-  win:[[[523,0,.16],[523,.17,.1],[659,.29,.16],[784,.46,.16],[1047,.64,.6],[784,.64,.6],[659,.64,.6]],[80,60,80,60,300]]};
+const FX={bust:[[[330,0,.16,240],[220,.17,.4,95]],[180,70,320]],f7:[[523,659,784,1047].map((f,i)=>[f,i*.09,.22]),[90,60,90,60,90,60,250]],
+  win:[[[523,0,.16],[523,.17,.1],[659,.29,.16],[784,.46,.16],[1047,.64,.6],[784,.64,.6],[659,.64,.6]],[150,80,150,80,500]]};
 let ac=null;
 async function fx(k){
   const[t,v]=FX[k];
