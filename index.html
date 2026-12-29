@@ -74,7 +74,7 @@ td button{width:100%;min-width:54px;font-weight:500}td .bust{color:var(--red)}td
 .hist{display:grid;gap:8px}.hist div{display:flex;background:var(--row);border-radius:14px;align-items:center}.hist .go{flex:1;text-align:left;padding:12px 14px}.hist small{display:block;color:var(--mut);font-size:14px}
 .hist .del{padding:0 14px;color:var(--red);font-weight:500;font-size:14px}
 .wins{display:grid;gap:8px}.wins button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 10px;width:100%;text-align:left;background:var(--row);border-radius:14px;padding:10px 14px 12px}.wins button>span:nth-last-child(3){grid-column:2;font-weight:500;overflow-wrap:anywhere}.wins small{color:var(--mut);font-size:14px}
-.wins dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin:0;padding:12px 14px}.wins dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.wins dt{font-size:13px;color:var(--mut);line-height:1.25}.wins dl div:last-child{grid-column:1/-1}.wins dd{margin:0;font-weight:700;font-size:20px}
+.wins dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin:0;padding:12px 14px}.wins dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.wins dt{font-size:13px;color:var(--mut);line-height:1.25}.wins h3{font-size:15px;margin:4px 14px 0}.wins .note{margin:0 14px}.wins ul{list-style:none;margin:4px 14px 14px;padding:0}.wins li{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.wins li:last-child{border:0}.wins li span{flex:1;overflow-wrap:anywhere}.wins li b{font-variant-numeric:tabular-nums;font-weight:500}.wins li .up{font-weight:900}.wins dd{margin:0;font-weight:700;font-size:20px}
 .tit{display:grid;gap:8px;list-style:none;margin:0 0 14px;padding:0}.tit li{background:var(--row);border-radius:14px;padding:10px 14px;border-left:8px solid var(--sun)}.tit b{font-weight:700}.tit small{display:block;color:var(--mut);font-size:14px;overflow-wrap:anywhere}
 .curve{background:var(--row);border-radius:14px;padding:10px 8px 8px}.curve svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}.curve text{font-size:13px;fill:var(--ink)}.curve .ax{font-size:12px;fill:var(--mut)}.curve .gr{stroke:var(--line);stroke-width:1}
 #read{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 6px 2px;font-size:14px;color:var(--mut);min-height:21px}#read b{color:var(--ink)}#read i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
@@ -115,7 +115,7 @@ dialog.out{animation:down .2s ease-in forwards;pointer-events:none}dialog.out::b
 <script>
 {
 /* Bei jeder Änderung an dieser Datei hochzählen, daran erkennt die App eine neue Fassung */
-const VER='2026-12-29.2';
+const VER='2026-12-29.3';
 const $=i=>document.getElementById(i),KEY='flip7-block-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#5b6475','#8a5a2b','#8f6b00','#d6245c','#1b7a63','#2b8a3e','#a8329e','#c9400c','#5a7300','#6741d9','#c92a2a','#1971c2','#343a56'];
@@ -283,20 +283,24 @@ function vGame(){
   ${n?`<h2>Runden</h2><div class="scroll"><table><thead><tr><th>Nr.</th>${g.players.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${g.rounds.map((r,i)=>`<tr><td>${i+1}</td>${g.players.map(p=>{const[c,v]=cell(r[p.id]);return`<td><button id="r${i}-${p.id}" class="${c}" data-a="open" data-r="${i}" data-p="${p.id}" aria-label="Runde ${i+1}, ${esc(p.name)}: ${c==='bust'?'verzockt':v}, ändern">${v}</button></td>`}).join('')}</tr>`).reverse().join('')}</tbody></table></div><p class="note">${g.mode==='p'?'Gelb heißt Flip 7. ':'✕ heißt verzockt, Gelb heißt Flip 7. '}Zum Korrigieren auf eine Zahl tippen.</p>`:''}`}
 
 /* Werte pro Person über alle Spiele. Spiele und Siege zählen erst, wenn das Spiel beendet ist, Runden sofort. */
+const pk=p=>p.sp||'n:'+p.name.trim();
 function stats(){
   const o={};
-  for(const g of sorted()){const won=state(g).won;for(const p of g.players){
-    const r=who(p),k=p.sp||'n:'+p.name.trim(),x=o[k]=o[k]||{k,r,name:r?r.name:p.name,games:0,wins:0,n:0,sum:0,best:0,bust:0,f:0,known:0};
-    if(won){x.games++;if(won===p)x.wins++}
+  for(const g of sorted().reverse()){const{won,t}=state(g);for(const[i,p]of g.players.entries()){
+    const r=who(p),k=pk(p),x=o[k]=o[k]||{k,r,name:r?r.name:p.name,games:0,wins:0,n:0,sum:0,best:0,bust:0,f:0,known:0,row:0,top:0,vs:{}};
+    if(won){x.games++;if(won===p){x.wins++;x.row++;x.top=Math.max(x.top,x.row)}else x.row=0;
+      /* Direkter Vergleich: wer lag am Ende vor wem */
+      for(const[j,q]of g.players.entries())if(j!==i&&pk(q)!==k){const v=x.vs[pk(q)]=x.vs[pk(q)]||[0,0,0];v[t[i]>t[j]?0:t[i]<t[j]?1:2]++}}
     for(const rd of g.rounds){const e=rd[p.id];if(!has(e))continue;const v=pts(e);x.n++;x.sum+=v;x.best=Math.max(x.best,v);
       if(e.b)x.bust++;else{if(flip(e))x.f++;if(e.man===null||'f'in e)x.known++}}}}
   return Object.values(o).filter(x=>x.n).sort((a,b)=>b.wins-a.wins||b.games-a.games||a.name.localeCompare(b.name,'de'))}
 const many=(n,a,b)=>n+' '+(n===1?a:b);
-function vStat(x,top){
+function vStat(x,top,all){
   const de=(v,d)=>v.toLocaleString('de-DE',{maximumFractionDigits:d,minimumFractionDigits:d}),seen=x.known+x.bust,open=S.stat===x.k;
-  const cells=[['Spiele beendet',x.games],['Siege',x.wins+(x.games?` <small>${de(x.wins/x.games*100,0)} %</small>`:'')],['Runden',x.n],['Schnitt pro Runde',de(x.sum/x.n,1)],['Beste Runde',x.best],['Verzockt',`${x.bust} <small>${de(x.bust/x.n*100,0)} %</small>`],
-    ['Flip 7'+(x.known&&seen<x.n?`, in ${seen} von ${x.n} Runden erfasst`:''),x.known||x.bust===x.n?x.f:'unbekannt']];
-  return`<div data-k="${esc(x.k)}"><button data-a="stat" data-s="${esc(x.k)}" id="st-${esc(x.k)}" aria-expanded="${open}">${face(x.r)||'<span class="av" aria-hidden="true">'+esc([...x.name.trim()||'?'][0].toUpperCase())+'</span>'}<span>${esc(x.name)}</span><small>${many(x.wins,'Sieg','Siege')}</small><span class="bar"><i style="transform:scaleX(${x.wins/top})"></i></span></button>${open?`<dl>${cells.map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}</div>`}
+  const cells=[['Spiele beendet',x.games],['Siege',x.wins+(x.games?` <small>${de(x.wins/x.games*100,0)} %</small>`:'')],['Längste Siegesserie',x.top],['Runden',x.n],['Schnitt pro Runde',de(x.sum/x.n,1)],['Beste Runde',x.best],['Verzockt',`${x.bust} <small>${de(x.bust/x.n*100,0)} %</small>`],
+    ['Flip 7'+(x.known&&seen<x.n?`, in ${seen} von ${x.n} Runden erfasst`:''),x.known||x.bust===x.n?x.f:'unbekannt'],['Aktuelle Siegesserie',x.row]];
+  const vs=all.filter(y=>x.vs[y.k]).map(y=>[y,x.vs[y.k]]).sort((a,b)=>add(b[1])-add(a[1]));
+  return`<div data-k="${esc(x.k)}"><button data-a="stat" data-s="${esc(x.k)}" id="st-${esc(x.k)}" aria-expanded="${open}">${face(x.r)||'<span class="av" aria-hidden="true">'+esc([...x.name.trim()||'?'][0].toUpperCase())+'</span>'}<span>${esc(x.name)}</span><small>${many(x.wins,'Sieg','Siege')}</small><span class="bar"><i style="transform:scaleX(${x.wins/top})"></i></span></button>${open?`<dl>${cells.map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>${vs.length?`<h3>Direkter Vergleich</h3><p class="note">Wer lag am Ende des Spiels vorne?</p><ul>${vs.map(([y,[a,b,c]])=>`<li><span>gegen ${esc(y.name)}${c?` <small>${c}-mal gleich</small>`:''}</span><b class="${a>b?'up':''}" aria-label="${a} zu ${b}">${a} : ${b}</b></li>`).join('')}</ul>`:''}`:''}</div>`}
 
 /* Punkteverlauf: jede Person behält ihre Farbe, doppelte weichen auf eine freie aus */
 function tones(g){
@@ -367,7 +371,7 @@ function peek(e){
 function vList(){
   const all=sorted(),st=stats(),top=Math.max(1,...st.map(x=>x.wins));
   head('Alle Spiele',all.length?'':'Noch kein Spiel. Startet oben euer erstes.');
-  $('app').innerHTML=ask()+(st.length?`<h2 style="margin-top:0">Spieler</h2><div class="wins">${st.map(x=>vStat(x,top)).join('')}</div><p class="note">Auf einen Namen tippen für alle Werte. Laufende Spiele zählen nur bei den Runden mit.</p><h2>Spiele</h2>`:'')+
+  $('app').innerHTML=ask()+(st.length?`<h2 style="margin-top:0">Spieler</h2><div class="wins">${st.map(x=>vStat(x,top,st)).join('')}</div><p class="note">Auf einen Namen tippen für alle Werte. Laufende Spiele zählen nur bei den Runden mit.</p><h2>Spiele</h2>`:'')+
   `<div class="hist">${all.map(g=>{const s=state(g),d=new Date(g.created).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
     return`<div data-k="${g.id}"><button class="go" data-a="show" data-g="${g.id}" id="g-${g.id}"><b>${s.won?esc(s.won.name)+' gewinnt':'Läuft noch, Runde '+(g.rounds.length+1)}</b><small>${d}</small><small>${g.players.map((p,i)=>esc(p.name)+' '+s.t[i]).join(', ')}</small></button><button class="del" data-a="del" data-g="${g.id}" id="d-${g.id}">${arm===g.id?'Wirklich?':'Löschen'}</button></div>`}).join('')}</div>
   <h2>Sicherung</h2><p>Die Spielstände liegen im Browser dieses Geräts. Mit einer Sicherungsdatei nimmst du sie auf ein anderes Gerät mit.</p>
