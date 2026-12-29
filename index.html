@@ -73,7 +73,10 @@ td{padding:2px 3px;text-align:center}tr>:first-child{position:sticky;left:0;back
 td button{width:100%;min-width:54px;font-weight:500}td .bust{color:var(--red)}td .f7{background:var(--sun);color:#141a3a}
 .hist{display:grid;gap:8px}.hist div{display:flex;background:var(--row);border-radius:14px;align-items:center}.hist .go{flex:1;text-align:left;padding:12px 14px}.hist small{display:block;color:var(--mut);font-size:14px}
 .hist .del{padding:0 14px;color:var(--red);font-weight:500;font-size:14px}
-.wins{display:grid;gap:8px}.wins div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px}.wins .bar{background:var(--row);height:12px}
+.wins{display:grid;gap:8px}.wins button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 10px;width:100%;text-align:left;background:var(--row);border-radius:14px;padding:10px 14px 12px}.wins button>span:nth-last-child(3){grid-column:2;font-weight:500;overflow-wrap:anywhere}.wins small{color:var(--mut);font-size:14px}
+.wins dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin:0;padding:12px 14px}.wins dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.wins dt{font-size:13px;color:var(--mut);line-height:1.25}.wins dl div:last-child{grid-column:1/-1}.wins dd{margin:0;font-weight:700;font-size:20px}
+.curve{background:var(--row);border-radius:14px;padding:10px 8px 8px}.curve svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}.curve text{font-size:13px;fill:var(--ink)}.curve .ax{font-size:12px;fill:var(--mut)}.curve .gr{stroke:var(--line);stroke-width:1}
+#read{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 6px 2px;font-size:14px;color:var(--mut);min-height:21px}#read b{color:var(--ink)}#read i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .opt{display:grid;gap:8px}.opt button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--row);border-radius:14px;padding:12px 14px}.opt b{font-weight:500}.opt small{display:block;color:var(--mut);font-size:14px}.opt span{flex:1}
 .opt i{flex:none;width:50px;height:30px;border-radius:15px;background:var(--off);position:relative}.opt i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.2,.8,.2,1)}.opt [aria-checked=true] i{background:var(--on)}.opt [aria-checked=true] i::after{transform:translateX(20px)}
 #msg{position:fixed;left:16px;right:16px;bottom:18px;margin:auto;max-width:420px;background:#141a3a;color:#fff;border-radius:12px;padding:12px 16px;text-align:center}
@@ -255,16 +258,61 @@ function vGame(){
     if(g.mode==='p'&&!s.won)return `<div data-k="${p.id}" class="pt ${rc}">${rk}<div class="who"><b>${esc(p.name)}</b><span><span class="tot">${t}</span><small>${t>=g.target?'am Ziel':'noch '+(g.target-t)}</small></span></div><input id="pt-${p.id}" data-p="${p.id}" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="+" aria-label="Punkte für ${esc(p.name)}" value="${typed(e)}"><button data-a="pf" data-p="${p.id}" id="pf-${p.id}" class="plus" aria-pressed="${f7(e)}" aria-label="${esc(p.name)} hat Flip 7, 15 Punkte dazu">+15</button><button data-a="pbust" data-p="${p.id}" id="pb-${p.id}" aria-pressed="${!!e&&e.b}" aria-label="${esc(p.name)} hat verzockt">✕</button><span class="bar"><i class="soft" id="pw-${p.id}" style="transform:scaleX(${(w+w2)/100})"></i><i id="bw-${p.id}" style="transform:scaleX(${w/100})"></i></span></div>`;
     const lbl=s.won?'':`<span class="now ${c}">${c==='open'?'Karten':c==='bust'?'Verzockt':'+'+v}</span>`;
     return `<button data-k="${p.id}" id="p-${p.id}" class="${rc}" ${s.won?'disabled style="cursor:default"':`data-a="open" data-r="-1" data-p="${p.id}"`}>${rk}<b>${esc(p.name)}<small>${t>=g.target?'Ziel erreicht':'noch '+(g.target-t)}</small></b>${lbl||'<span></span>'}<span class="tot">${t}</span><span class="bar"><i class="soft" id="pw-${p.id}" style="transform:scaleX(${(w+w2)/100})"></i><i id="bw-${p.id}" style="transform:scaleX(${w/100})"></i></span></button>`}).join('')}</div>
-  ${s.won?`<button class="main" data-a="again" id="again">Revanche</button>`:`<button class="main" data-a="commit" id="commit" ${open.length?'disabled':''}>${esc(cta(g))}</button>${g.mode==='p'?'<p class="note">Bei Flip 7 nur die Karten eintragen und +15 antippen. ✕ heißt verzockt und zählt 0 Punkte.</p>':''}`}
+  ${s.won?`<button class="main" data-a="again" id="again">Revanche</button>${curve(g)}`:`<button class="main" data-a="commit" id="commit" ${open.length?'disabled':''}>${esc(cta(g))}</button>${g.mode==='p'?'<p class="note">Bei Flip 7 nur die Karten eintragen und +15 antippen. ✕ heißt verzockt und zählt 0 Punkte.</p>':''}`}
   <div class="seg sort" role="group" aria-label="Sortierung der Liste">${[['0','Eigene Reihenfolge'],['1','Nach Punkten']].map(([v,l])=>`<button data-a="sort" data-v="${v}" id="so-${v}" aria-pressed="${auto===(v==='1')}">${l}</button>`).join('')}</div>
   <div class="two">${n?'<button class="sub" data-a="undo" id="undo">Letzte Runde zurückholen</button>':''}<button class="sub" data-a="edit" id="edit">Spieler und Ziel</button></div>
   ${n?`<h2>Runden</h2><div class="scroll"><table><thead><tr><th>Nr.</th>${g.players.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr></thead><tbody>${g.rounds.map((r,i)=>`<tr><td>${i+1}</td>${g.players.map(p=>{const[c,v]=cell(r[p.id]);return`<td><button id="r${i}-${p.id}" class="${c}" data-a="open" data-r="${i}" data-p="${p.id}" aria-label="Runde ${i+1}, ${esc(p.name)}: ${c==='bust'?'verzockt':v}, ändern">${v}</button></td>`}).join('')}</tr>`).reverse().join('')}</tbody></table></div><p class="note">${g.mode==='p'?'Gelb heißt Flip 7. ':'✕ heißt verzockt, Gelb heißt Flip 7. '}Zum Korrigieren auf eine Zahl tippen.</p>`:''}`}
 
+/* Werte pro Person über alle Spiele. Spiele und Siege zählen erst, wenn das Spiel beendet ist, Runden sofort. */
+function stats(){
+  const o={};
+  for(const g of sorted()){const won=state(g).won;for(const p of g.players){
+    const r=who(p),k=p.sp||'n:'+p.name.trim(),x=o[k]=o[k]||{k,r,name:r?r.name:p.name,games:0,wins:0,n:0,sum:0,best:0,bust:0,f:0,known:0};
+    if(won){x.games++;if(won===p)x.wins++}
+    for(const rd of g.rounds){const e=rd[p.id];if(!has(e))continue;const v=pts(e);x.n++;x.sum+=v;x.best=Math.max(x.best,v);
+      if(e.b)x.bust++;else{if(flip(e))x.f++;if(e.man===null||'f'in e)x.known++}}}}
+  return Object.values(o).filter(x=>x.n).sort((a,b)=>b.wins-a.wins||b.games-a.games||a.name.localeCompare(b.name,'de'))}
+const many=(n,a,b)=>n+' '+(n===1?a:b);
+function vStat(x,top){
+  const de=(v,d)=>v.toLocaleString('de-DE',{maximumFractionDigits:d,minimumFractionDigits:d}),seen=x.known+x.bust,open=S.stat===x.k;
+  const cells=[['Spiele beendet',x.games],['Siege',x.wins+(x.games?` <small>${de(x.wins/x.games*100,0)} %</small>`:'')],['Runden',x.n],['Schnitt pro Runde',de(x.sum/x.n,1)],['Beste Runde',x.best],['Verzockt',`${x.bust} <small>${de(x.bust/x.n*100,0)} %</small>`],
+    ['Flip 7'+(x.known&&seen<x.n?`, in ${seen} von ${x.n} Runden erfasst`:''),x.known||x.bust===x.n?x.f:'unbekannt']];
+  return`<div data-k="${esc(x.k)}"><button data-a="stat" data-s="${esc(x.k)}" id="st-${esc(x.k)}" aria-expanded="${open}">${face(x.r)||'<span class="av" aria-hidden="true">'+esc([...x.name.trim()||'?'][0].toUpperCase())+'</span>'}<span>${esc(x.name)}</span><small>${many(x.wins,'Sieg','Siege')}</small><span class="bar"><i style="transform:scaleX(${x.wins/top})"></i></span></button>${open?`<dl>${cells.map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>`:''}</div>`}
+
+/* Punkteverlauf: jede Person behält ihre Farbe, doppelte weichen auf eine freie aus */
+function tones(g){
+  const used=new Set(),o=g.players.map(p=>{const r=who(p);if(!r||used.has(r.c))return-1;used.add(r.c);return r.c});
+  return o.map((c,i)=>{if(c>=0)return[c,false];const f=[...Array(8).keys()].find(x=>!used.has(x));if(f===undefined)return[i%8,true];used.add(f);return[f,false]})}
+const sums=g=>g.players.map(p=>g.rounds.reduce((a,r)=>[...a,a[a.length-1]+pts(r[p.id])],[0]));
+let cv=null;
+function curve(g){
+  const s=sums(g),n=g.rounds.length,tn=tones(g),win=state(g).won,W=Math.max(300,Math.min(688,document.documentElement.clientWidth-48)),cut=t=>[...t].length>12?[...t].slice(0,11).join('')+'…':t;
+  const N=g.players.map(p=>cut(p.name)),L=32,R=22+Math.min(104,Math.max(...N.map(t=>[...t].length))*8),T=20,H=Math.max(200,g.players.length*17),B=24;
+  const max=Math.max(g.target,...s.flat()),step=[1,2,5,10,20,25,50,100,200,250,500,1000,2000,2500,5000,10000].find(x=>max/x<=4)||max,xs=Math.ceil(n/Math.max(4,Math.floor((W-L-R)/30)));
+  const X=i=>+(L+(W-L-R)*i/n).toFixed(1),Y=v=>+(T+H*(1-v/max)).toFixed(1);
+  /* Namen am Linienende, mit Abstand zueinander */
+  const lab=s.map((a,i)=>({i,y:Y(a[n])})).sort((a,b)=>a.y-b.y);lab.forEach((l,j)=>{if(j)l.y=Math.max(l.y,lab[j-1].y+16)});
+  for(let j=lab.length-1,m=T+H+4;j>=0;j--,m-=16)lab[j].y=Math.min(lab[j].y,m);
+  cv={s,n,L,R,W,g,tn};
+  const ord=g.players.map((_,i)=>i).sort((a,b)=>s[a][n]-s[b][n]),col=i=>`var(--p${tn[i][0]})`;
+  return`<h2>Punkteverlauf</h2><div class="curve"><svg viewBox="0 0 ${W} ${T+H+B}" role="img" aria-label="Punkteverlauf über ${many(n,'Runde','Runden')}. Alle Werte stehen in der Tabelle darunter.">
+  ${[...Array(Math.floor(max/step)+1).keys()].map(k=>`<path class="gr" d="M${L} ${Y(k*step)}H${W-R}"/><text class="ax" x="${L-6}" y="${Y(k*step)+4}" text-anchor="end">${k*step}</text>`).join('')}
+  ${[...Array(n+1).keys()].filter(i=>i&&i%xs===0).map(i=>`<text class="ax" x="${X(i)}" y="${T+H+18}" text-anchor="middle">${i}</text>`).join('')}<text class="ax" x="${L-6}" y="${T+H+18}">Rd.</text>
+  <path d="M${L} ${Y(g.target)}H${W-R}" stroke="var(--mut)" stroke-width="1.5" stroke-dasharray="5 4"/><text class="ax" x="${L+4}" y="${Y(g.target)-6}">Ziel ${g.target}</text>
+  <path id="cross" d="M0 ${T}V${T+H}" stroke="var(--mut)" stroke-width="1.5" visibility="hidden"/>
+  ${ord.map(i=>`<polyline points="${s[i].map((v,k)=>X(k)+','+Y(v)).join(' ')}" fill="none" stroke="${col(i)}" stroke-width="${g.players[i]===win?4:2.5}" stroke-linejoin="round" stroke-linecap="round"${tn[i][1]?' stroke-dasharray="6 5"':''}/><circle cx="${X(n)}" cy="${Y(s[i][n])}" r="4.5" fill="${col(i)}" stroke="var(--row)" stroke-width="2"/>`).join('')}
+  ${lab.map(l=>`<circle cx="${W-R+12}" cy="${l.y}" r="4" fill="${col(l.i)}"/><text x="${W-R+20}" y="${l.y+4.5}"${g.players[l.i]===win?' font-weight="700"':''}>${esc(N[l.i])}</text>`).join('')}
+  </svg><div id="read" aria-live="polite">Tippt in die Kurve, um die Stände einer Runde zu sehen.</div></div>`}
+function peek(e){
+  const v=e.target.closest&&e.target.closest('.curve svg');if(!v||!cv)return;
+  const b=v.getBoundingClientRect(),{s,n,L,R,W,g,tn}=cv,x=(e.clientX-b.left)/b.width*W,i=Math.max(0,Math.min(n,Math.round((x-L)/(W-L-R)*n))),c=$('cross');
+  c.setAttribute('visibility','visible');c.setAttribute('transform',`translate(${L+(W-L-R)*i/n} 0)`);
+  $('read').innerHTML=`<span>${i?'Nach Runde '+i:'Start'}:</span>`+g.players.map((p,k)=>[k,s[k][i]]).sort((a,b)=>b[1]-a[1]).map(([k,t])=>`<span><i style="background:var(--p${tn[k][0]})"></i>${esc(g.players[k].name)} <b>${t}</b></span>`).join('')}
+
 function vList(){
-  const all=sorted(),w={};for(const g of all){const x=state(g).won;if(x)w[x.name]=(w[x.name]||0)+1}
-  const win=Object.entries(w).sort((a,b)=>b[1]-a[1]),top=win.length?win[0][1]:1;
+  const all=sorted(),st=stats(),top=Math.max(1,...st.map(x=>x.wins));
   head('Alle Spiele',all.length?'':'Noch kein Spiel. Startet oben euer erstes.');
-  $('app').innerHTML=ask()+(win.length?`<h2 style="margin-top:0">Siege</h2><div class="wins">${win.map(([n,c])=>`<div><span>${esc(n)}</span><b>${c}</b><span class="bar"><i style="transform:scaleX(${c/top})"></i></span></div>`).join('')}</div><h2>Spiele</h2>`:'')+
+  $('app').innerHTML=ask()+(st.length?`<h2 style="margin-top:0">Spieler</h2><div class="wins">${st.map(x=>vStat(x,top)).join('')}</div><p class="note">Auf einen Namen tippen für alle Werte. Laufende Spiele zählen nur bei den Runden mit.</p><h2>Spiele</h2>`:'')+
   `<div class="hist">${all.map(g=>{const s=state(g),d=new Date(g.created).toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'long',year:'numeric'});
     return`<div data-k="${g.id}"><button class="go" data-a="show" data-g="${g.id}" id="g-${g.id}"><b>${s.won?esc(s.won.name)+' gewinnt':'Läuft noch, Runde '+(g.rounds.length+1)}</b><small>${d}</small><small>${g.players.map((p,i)=>esc(p.name)+' '+s.t[i]).join(', ')}</small></button><button class="del" data-a="del" data-g="${g.id}" id="d-${g.id}">${arm===g.id?'Wirklich?':'Löschen'}</button></div>`}).join('')}</div>
   <h2>Sicherung</h2><p>Die Spielstände liegen im Browser dieses Geräts. Mit einer Sicherungsdatei nimmst du sie auf ein anderes Gerät mit.</p>
@@ -381,6 +429,7 @@ function draw(keep){
 const act={
   nav(b){const v=b.dataset.v;arm='';if(v==='neu'){newSetup(sorted()[0]);S.view='setup'}else if(v==='spiel'){const g=games[S.gid]||running();if(!g){say('Es läuft gerade kein Spiel.');return}S.gid=g.id;S.view='spiel'}else S.view=v;scrollTo(0,0)},
   opt(b){const k=b.dataset.o;opt[k]=!opt[k];try{localStorage.setItem(KEY+'-opt',JSON.stringify(opt))}catch{}},
+  stat(b){S.stat=S.stat===b.dataset.s?null:b.dataset.s},
   chip(b){const r=regs.find(r=>r.id===b.dataset.r),p=S.setup.p,i=seat(r);
     if(i>=0){p.splice(i,1);if(!p.length)p.push({id:rid('p'),name:''});return}
     const e=p.find(x=>!x.name.trim());if(e){e.name=r.name;e.sp=r.id}else p.push({id:rid('p'),name:r.name,sp:r.id})},
@@ -442,6 +491,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.targ
   if(t.id&&t.id.startsWith('pt-')){e.preventDefault();const a=[...document.querySelectorAll('.pt input')],i=a.indexOf(t),n=[...a.slice(i+1),...a.slice(0,i)].find(x=>!x.value);n?n.focus():$('commit').focus()}
   else if(t.id==='man'){e.preventDefault();$('next').click()}
   else if(t.id&&t.id.startsWith('nm-')){e.preventDefault();const a=[...document.querySelectorAll('.set input')],n=a[a.indexOf(t)+1];n?n.focus():$('addp').click()}});
+document.addEventListener('pointermove',peek);document.addEventListener('pointerdown',peek);
 document.addEventListener('visibilitychange',awake);
 document.addEventListener('focusout',()=>{if(late)setTimeout(()=>{const a=document.activeElement;if(late&&!(a&&a.id.startsWith('pt-'))){late=false;draw()}},300)});
 $('dlg').addEventListener('cancel',e=>{e.preventDefault();S.sheet=null;draw()});
