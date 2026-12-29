@@ -80,8 +80,10 @@ td button{width:100%;min-width:54px;font-weight:500}td .bust{color:var(--red)}td
 #read{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 6px 2px;font-size:14px;color:var(--mut);min-height:21px}#read b{color:var(--ink)}#read i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .opt{display:grid;gap:8px}.opt button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--row);border-radius:14px;padding:12px 14px}.opt b{font-weight:500}.opt small{display:block;color:var(--mut);font-size:14px}.opt span{flex:1}
 .opt i{flex:none;width:50px;height:30px;border-radius:15px;background:var(--off);position:relative}.opt i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.2,.8,.2,1)}.opt [aria-checked=true] i{background:var(--on)}.opt [aria-checked=true] i::after{transform:translateX(20px)}
+#up:not([hidden]){display:flex;align-items:center;gap:12px;margin-top:14px;margin-bottom:-4px}#up p{flex:1;font-weight:500}#up button{background:var(--sun);color:#141a3a;font-weight:700;padding:8px 16px}
 #msg{position:fixed;left:16px;right:16px;bottom:18px;margin:auto;max-width:420px;background:#141a3a;color:#fff;border-radius:12px;padding:12px 16px;text-align:center}
 </style>
+<div class="in" id="up" hidden><p>Eine neue Version ist da.</p><button data-a="update" id="upgo">Jetzt laden</button></div>
 <main><div class="in" id="app"></div></main>
 <style>
 dialog{border:0;padding:0;width:100%;max-width:560px;max-height:100dvh;margin:auto auto 0;background:var(--sheet);color:#fff;border-radius:22px 22px 0 0;overflow:auto}
@@ -112,6 +114,8 @@ dialog.out{animation:down .2s ease-in forwards;pointer-events:none}dialog.out::b
 <div id="msg" role="status" hidden></div>
 <script>
 {
+/* Bei jeder Änderung an dieser Datei hochzählen, daran erkennt die App eine neue Fassung */
+const VER='2026-12-29.1';
 const $=i=>document.getElementById(i),KEY='flip7-block-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#5b6475','#8a5a2b','#8f6b00','#d6245c','#1b7a63','#2b8a3e','#a8329e','#c9400c','#5a7300','#6741d9','#c92a2a','#1971c2','#343a56'];
@@ -360,13 +364,15 @@ function vList(){
   ${inst?'<div class="two"><button class="main" data-a="install" id="install">Als App installieren</button></div>':''}`}
 
 /* Einstellungen: nur zeigen, was der Browser auch kann */
+/* DuckDuckGo hat auf Android keine Erlaubnis zu vibrieren, meldet das aber nicht */
+const DDG=/Android.*(DuckDuckGo|Ddg)\//i.test(navigator.userAgent);
 const OPT=[['wach','Bildschirm bleibt an','Solange ein laufendes Spiel offen ist','wakeLock'in navigator],
   ['ton','Töne','Bei Verzockt, Flip 7 und Sieg',!!(window.AudioContext||window.webkitAudioContext)],
-  ['vib','Vibration','Bei Verzockt, Flip 7 und Sieg','vibrate'in navigator&&matchMedia('(pointer:coarse)').matches]];
+  ['vib','Vibration','Bei Verzockt, Flip 7 und Sieg','vibrate'in navigator&&!DDG&&matchMedia('(pointer:coarse)').matches]];
 function vOpt(){
   head('Einstellungen','Für dieses Gerät und eure Stammspieler.');
   const l=OPT.filter(o=>o[3]);
-  $('app').innerHTML=`<div class="opt">${l.map(([k,t,x])=>`<button role="switch" data-a="opt" data-o="${k}" id="o-${k}" aria-checked="${opt[k]}"><span><b>${t}</b><small>${x}</small></span><i></i></button>`).join('')}</div>${OPT[0][3]?'':'<p class="note">Dieser Browser kann den Bildschirm nicht anlassen.'+(isSecureContext?'':' Dafür muss die Seite über https geöffnet sein.')+'</p>'}${OPT[2][3]?opt.vib?'<p class="note" id="vibtip">Nichts gespürt? Dann bremst meist das Handy: Lautlos, „Nicht stören“ und Energiesparen ausschalten und in den Android-Einstellungen nach „Vibration“ suchen. Dort müssen Vibration und Berührungsfeedback an sein.</p>':'':/Android/.test(navigator.userAgent)?'<p class="note">Dieser Browser kann nicht vibrieren. Mit Chrome geht es, die Spielstände nimmst du mit der Sicherungsdatei mit.</p>':''}`;
+  $('app').innerHTML=`<div class="opt">${l.map(([k,t,x])=>`<button role="switch" data-a="opt" data-o="${k}" id="o-${k}" aria-checked="${opt[k]}"><span><b>${t}</b><small>${x}</small></span><i></i></button>`).join('')}</div>${OPT[0][3]?'':'<p class="note">Dieser Browser kann den Bildschirm nicht anlassen.'+(isSecureContext?'':' Dafür muss die Seite über https geöffnet sein.')+'</p>'}${OPT[2][3]?opt.vib?'<p class="note" id="vibtip">Nichts gespürt? Dann bremst meist das Handy: Lautlos, „Nicht stören“ und Energiesparen ausschalten und in den Android-Einstellungen nach „Vibration“ suchen. Dort müssen Vibration und Berührungsfeedback an sein.</p>':'':/Android/.test(navigator.userAgent)?'<p class="note">'+(DDG?'DuckDuckGo':'Dieser Browser')+' kann nicht vibrieren. Mit Chrome geht es, die Spielstände nimmst du mit der Sicherungsdatei mit.</p>':''}`;
   $('app').innerHTML+=`<h2>Stammspieler</h2>${ask()}${regs.length?`<ul class="set reg">${regs.map(r=>`<li data-k="${r.id}"><button class="face" data-a="pick" data-r="${r.id}" id="pk-${r.id}" aria-expanded="${S.pick===r.id}" aria-label="Farbe und Symbol von ${esc(r.name)}">${face(r)}</button><input id="rg-${r.id}" data-r="${r.id}" maxlength="20" autocomplete="off" enterkeyhint="done" aria-label="Name" value="${esc(r.name)}"><button class="del" data-a="drop" data-r="${r.id}" id="dr-${r.id}">${arm===r.id?'Wirklich?':'Löschen'}</button></li>${S.pick===r.id?`<li class="pick">${[...Array(8).keys()].map(i=>`<button data-a="tint" data-r="${r.id}" data-c="${i}" id="ti${i}" aria-label="Farbe ${i+1}" aria-pressed="${r.c===i}"><span class="av" style="--a:var(--p${i})"></span></button>`).join('')}${['',...SYM].map((x,i)=>`<button data-a="sym" data-r="${r.id}" data-s="${x}" id="sy${i}" aria-label="${x||'Anfangsbuchstabe'}" aria-pressed="${r.s===x}">${x||esc([...r.name][0].toUpperCase())}</button>`).join('')}</li>`:''}`).join('')}</ul><p class="note">Auf das runde Zeichen tippen für Farbe und Symbol. Beim Löschen bleiben alle Spiele erhalten.</p>`:'<p>Wer ein Spiel mitspielt, steht danach hier und lässt sich beim nächsten Mal antippen.</p>'}`}
 
 /* Bildschirm anlassen, solange ein laufendes Spiel offen ist. Beim Verstecken der Seite gibt der Browser die Sperre selbst frei. */
@@ -491,6 +497,8 @@ const act={
   opt(b){const k=b.dataset.o;opt[k]=!opt[k];try{localStorage.setItem(KEY+'-opt',JSON.stringify(opt))}catch{}
     /* Kostprobe beim Einschalten */
     if(opt[k]&&k!=='wach'){const o=opt;opt={ton:k==='ton',vib:k==='vib'};fx('f7');opt=o}},
+  /* Angefangene Aufstellung über das Neuladen retten */
+  update(){try{if(S.view==='setup'&&S.setup)sessionStorage.setItem(KEY+'-setup',JSON.stringify(S.setup))}catch{}location.reload()},
   stat(b){S.stat=S.stat===b.dataset.s?null:b.dataset.s},
   chip(b){const r=regs.find(r=>r.id===b.dataset.r),p=S.setup.p,i=seat(r);
     if(i>=0){p.splice(i,1);if(!p.length)p.push({id:rid('p'),name:''});return}
@@ -567,13 +575,20 @@ addEventListener('storage',e=>{if(e.key===RK&&e.newValue){loadRegs();return}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e;if(S.view==='liste')draw()});
 addEventListener('appinstalled',()=>{inst=null;if(S.view==='liste')draw()});
 if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+/* Nach einer neuen Fassung fragen: beim Start und beim Zurückkehren, höchstens alle 10 Minuten. Der Service Worker holt sie und nennt ihre Nummer. */
+let asked=0;
+function news(){
+  if(!('serviceWorker'in navigator)||document.visibilityState!=='visible'||Date.now()-asked<6e5)return;asked=Date.now();
+  navigator.serviceWorker.ready.then(r=>{const c=new MessageChannel();c.port1.onmessage=e=>{if(e.data&&e.data!==VER)$('up').hidden=false;c.port1.close()};r.active.postMessage('version',[c.port2])}).catch(()=>{})}
+document.addEventListener('visibilitychange',news);
 
 async function sync(){try{if(!window.claude||!claude.use)return;const d=await claude.use('db');if(!d)return;db=d;push();
   d.collection('spiele').onSnapshot(merge,()=>{})}catch{}}
 function boot(d){
   load();loadRegs();const r=running();if(r){S.view='spiel';S.gid=r.id}
+  try{const k=KEY+'-setup',s=JSON.parse(sessionStorage.getItem(k));sessionStorage.removeItem(k);if(s&&Array.isArray(s.p)&&(!s.edit||games[s.edit])){S.view='setup';S.setup=s;if(s.edit)S.gid=s.edit}}catch{}
   if(d&&d.S){S=d.S;touched=true}
-  draw();sync();if(Object.keys(games).length)keep()}
+  draw();sync();news();if(Object.keys(games).length)keep()}
 const hot=window.claude&&claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
