@@ -10,8 +10,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{color-scheme:light;--sun:#ffd83d;--bg:#ffe1eb;--ink:#141a3a;--mut:#5a4a63;--row:#fff;--line:#f3bfd0;--blue:#2447d8;--edge:#1731a0;--btn:#2447d8;--btnink:#fff;--bar:#2447d8;--red:#c2183a;--tab:#fff;--tabink:#1b36ad;--card:#fff;--sheet:#2447d8;--sin:#1b36ad;--sline:#9db0ff;--soft:#d5ddff;--sbtn:#fff;--sbtnink:#1b36ad;--bust:#ffd9df;--bustink:#a30f2d;--gold:#ffd21f;--silver:#cfd6e4;--bronze:#eba06a}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1433;--ink:#f0f2ff;--mut:#aeb6e0;--row:#1a2350;--line:#35427f;--blue:#18245f;--edge:#0c1338;--btn:#ffb3cb;--btnink:#141a3a;--bar:#ff8fb3;--red:#ff9aa9;--tab:#ffb3cb;--tabink:#141a3a;--card:#e4e8f8;--sheet:#18235a;--sin:#0f1740;--sline:#5063b5;--soft:#b9c3f2;--sbtn:#ffb3cb;--sbtnink:#141a3a;--bust:#4d1b38;--bustink:#ffb3c0;--gold:#e8bb1c;--silver:#aeb8cd;--bronze:#cd8552}}
+:root{color-scheme:light;--sun:#ffd83d;--bg:#ffe1eb;--ink:#141a3a;--mut:#5a4a63;--row:#fff;--line:#f3bfd0;--blue:#2447d8;--edge:#1731a0;--btn:#2447d8;--btnink:#fff;--bar:#2447d8;--red:#c2183a;--tab:#fff;--tabink:#1b36ad;--card:#fff;--sheet:#2447d8;--sin:#1b36ad;--sline:#9db0ff;--soft:#d5ddff;--sbtn:#fff;--sbtnink:#1b36ad;--bust:#ffd9df;--bustink:#a30f2d;--gold:#ffd21f;--silver:#cfd6e4;--bronze:#eba06a;--off:#8d8399;--on:#1b7a3a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1433;--ink:#f0f2ff;--mut:#aeb6e0;--row:#1a2350;--line:#35427f;--blue:#18245f;--edge:#0c1338;--btn:#ffb3cb;--btnink:#141a3a;--bar:#ff8fb3;--red:#ff9aa9;--tab:#ffb3cb;--tabink:#141a3a;--card:#e4e8f8;--sheet:#18235a;--sin:#0f1740;--sline:#5063b5;--soft:#b9c3f2;--sbtn:#ffb3cb;--sbtnink:#141a3a;--bust:#4d1b38;--bustink:#ffb3c0;--gold:#e8bb1c;--silver:#aeb8cd;--bronze:#cd8552;--off:#5a659c;--on:#2f9e55}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}button{transition:transform .18s cubic-bezier(.34,1.56,.64,1);cursor:pointer;border:0;min-height:44px;border-radius:12px;background:none;touch-action:manipulation}
@@ -30,7 +30,7 @@ h1,h2,p{margin:0}h1{font-weight:900;font-size:32px;line-height:1.05}h2{font-weig
 </style></head><body>
 <style>
 header{background:var(--blue);color:#fff;padding:14px 0 18px;overflow:hidden}
-nav{display:flex;gap:6px;margin:0 -8px 10px}nav button{padding:6px 12px;font-weight:500;border-radius:10px}nav button[aria-current]{background:var(--tab);color:var(--tabink)}
+nav{display:flex;gap:6px;margin:0 -8px 10px}nav button{padding:6px 12px;font-weight:500;border-radius:10px}nav button[aria-current]{background:var(--tab);color:var(--tabink)}nav #n-opt{margin-left:auto;width:44px;padding:0;display:grid;place-items:center}
 .fan{display:flex;justify-content:center;height:150px;margin:10px 0 6px;padding-top:22px}
 .fan i{font-style:normal;flex:none;width:72px;height:106px;margin:0 -14px;border-radius:10px;background:var(--card);display:grid;place-items:center;font-weight:900;font-size:38px;box-shadow:-3px 3px 0 var(--edge);transform-origin:50% 130%;cursor:pointer}
 header p{margin-top:6px;opacity:.92}
@@ -66,6 +66,8 @@ td button{width:100%;min-width:54px;font-weight:500}td .bust{color:var(--red)}td
 .hist{display:grid;gap:8px}.hist div{display:flex;background:var(--row);border-radius:14px;align-items:center}.hist .go{flex:1;text-align:left;padding:12px 14px}.hist small{display:block;color:var(--mut);font-size:14px}
 .hist .del{padding:0 14px;color:var(--red);font-weight:500;font-size:14px}
 .wins{display:grid;gap:8px}.wins div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px}.wins .bar{background:var(--row);height:12px}
+.opt{display:grid;gap:8px}.opt button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--row);border-radius:14px;padding:12px 14px}.opt b{font-weight:500}.opt small{display:block;color:var(--mut);font-size:14px}.opt span{flex:1}
+.opt i{flex:none;width:50px;height:30px;border-radius:15px;background:var(--off);position:relative}.opt i::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.2,.8,.2,1)}.opt [aria-checked=true] i{background:var(--on)}.opt [aria-checked=true] i::after{transform:translateX(20px)}
 #msg{position:fixed;left:16px;right:16px;bottom:18px;margin:auto;max-width:420px;background:#141a3a;color:#fff;border-radius:12px;padding:12px 16px;text-align:center}
 </style>
 <main><div class="in" id="app"></div></main>
@@ -103,6 +105,9 @@ const COL=['#5b6475','#8a5a2b','#8f6b00','#d6245c','#1b7a63','#2b8a3e','#a8329e'
 const MOD=[2,4,6,8,10],rid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let games={},dirty={},gone={},db=null,busy=false,timer=0,touched=false,warned=false,full=false,late=false,auto=false,arm='';
 try{auto=localStorage.getItem(KEY+'-sort')==='1'}catch{}
+/* Einstellungen gelten für dieses Gerät und stehen nicht in der Sicherung */
+let opt={wach:true};
+try{const o=JSON.parse(localStorage.getItem(KEY+'-opt')||'{}');for(const k in opt)if(typeof o[k]==='boolean')opt[k]=o[k]}catch{}
 let S={view:'setup',gid:null,setup:null,sheet:null};
 
 /* Wertung: Zahlen, dann x2, dann Pluskarten, dann Flip-7-Bonus */
@@ -171,7 +176,7 @@ let mt;function say(t){const m=$('msg');m.textContent=t;m.hidden=false;clearTime
 function newSetup(from){S.setup={edit:null,mode:from?from.mode:'p',target:from?from.target:200,p:from?from.players.map(p=>({id:rid('p'),name:p.name})):[0,1,2].map(()=>({id:rid('p'),name:''}))}}
 
 const fan=a=>'<div class="fan" aria-hidden="true">'+a.map((n,i)=>`<i style="color:${COL[n]};transform:rotate(${(i-(a.length-1)/2)*6.5}deg)">${n}</i>`).join('')+'</div>';
-function head(t,p,pic){$('head').innerHTML=`<nav>${[['spiel','Spiel'],['liste','Alle Spiele'],['neu','Neues Spiel']].map(([v,l])=>`<button data-a="nav" data-v="${v}" id="n-${v}" ${v===S.view||v==='neu'&&S.view==='setup'&&!S.setup.edit?'aria-current="page"':''}>${l}</button>`).join('')}</nav>${pic||''}<h1>${t}</h1>${p?`<p>${p}</p>`:''}`}
+function head(t,p,pic){$('head').innerHTML=`<nav>${[['spiel','Spiel'],['liste','Alle Spiele'],['neu','Neues Spiel']].map(([v,l])=>`<button data-a="nav" data-v="${v}" id="n-${v}" ${v===S.view||v==='neu'&&S.view==='setup'&&!S.setup.edit?'aria-current="page"':''}>${l}</button>`).join('')}<button data-a="nav" data-v="opt" id="n-opt" aria-label="Einstellungen" ${S.view==='opt'?'aria-current="page"':''}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></svg></button></nav>${pic||''}<h1>${t}</h1>${p?`<p>${p}</p>`:''}`}
 
 function vSetup(){
   const s=S.setup;
@@ -212,6 +217,23 @@ function vList(){
   <h2>Sicherung</h2><p>Die Spielstände liegen im Browser dieses Geräts. Mit einer Sicherungsdatei nimmst du sie auf ein anderes Gerät mit.</p>
   <div class="two"><button class="sub" data-a="backup" id="backup" ${all.length?'':'disabled style="opacity:.5"'}>Sicherung speichern</button><button class="sub" data-a="restore" id="restore">Sicherung laden</button></div>
   ${inst?'<div class="two"><button class="main" data-a="install" id="install">Als App installieren</button></div>':''}`}
+
+/* Einstellungen: nur zeigen, was der Browser auch kann */
+const OPT=[['wach','Bildschirm bleibt an','Solange ein laufendes Spiel offen ist','wakeLock'in navigator]];
+function vOpt(){
+  head('Einstellungen','Gelten nur auf diesem Gerät.');
+  const l=OPT.filter(o=>o[3]);
+  $('app').innerHTML=l.length?`<div class="opt">${l.map(([k,t,x])=>`<button role="switch" data-a="opt" data-o="${k}" id="o-${k}" aria-checked="${opt[k]}"><span><b>${t}</b><small>${x}</small></span><i></i></button>`).join('')}</div>`:'<p>Dieser Browser kann den Bildschirm nicht anlassen.'+(isSecureContext?'':' Dafür muss die Seite über https geöffnet sein.')+'</p>'}
+
+/* Bildschirm anlassen, solange ein laufendes Spiel offen ist. Beim Verstecken der Seite gibt der Browser die Sperre selbst frei. */
+let lock=null,asking=false;
+async function awake(){
+  if(!('wakeLock'in navigator)||asking)return;
+  const need=()=>opt.wach&&S.view==='spiel'&&!!games[S.gid]&&!state(games[S.gid]).won&&document.visibilityState==='visible';
+  if(!need()){if(lock){const l=lock;lock=null;l.release().catch(()=>{})}return}
+  if(lock)return;asking=true;
+  try{const l=await navigator.wakeLock.request('screen');lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null})}catch{}
+  asking=false;if(lock&&!need())awake()}
 
 const rec=(make)=>{const g=games[S.gid],{r,p}=S.sheet,o=r<0?g.draft:g.rounds[r];if(!o[p]&&make)o[p]=blank();return o[p]||blank()};
 function readout(){
@@ -297,12 +319,13 @@ function draw(keep){
   const f=document.activeElement&&document.activeElement.id;
   if(S.view==='spiel'&&!games[S.gid])S.view='setup';
   if(S.view==='setup'&&!S.setup)newSetup(sorted()[0]);
-  ({setup:vSetup,spiel:vGame,liste:vList})[S.view]();vSheet(keep);
+  ({setup:vSetup,spiel:vGame,liste:vList,opt:vOpt})[S.view]();vSheet(keep);
   if(!keep&&f&&$(f))$(f).focus({preventScroll:true});
-  play(was)}
+  play(was);awake()}
 
 const act={
   nav(b){const v=b.dataset.v;arm='';if(v==='neu'){newSetup(sorted()[0]);S.view='setup'}else if(v==='spiel'){const g=games[S.gid]||running();if(!g){say('Es läuft gerade kein Spiel.');return}S.gid=g.id;S.view='spiel'}else S.view=v;scrollTo(0,0)},
+  opt(b){const k=b.dataset.o;opt[k]=!opt[k];try{localStorage.setItem(KEY+'-opt',JSON.stringify(opt))}catch{}},
   up(b){const p=S.setup.p,i=+b.dataset.i;[p[i-1],p[i]]=[p[i],p[i-1]]},
   rm(b){S.setup.p.splice(+b.dataset.i,1)},
   mode(b){S.setup.mode=b.dataset.m},
@@ -346,6 +369,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.targ
   if(t.id&&t.id.startsWith('pt-')){e.preventDefault();const a=[...document.querySelectorAll('.pt input')],i=a.indexOf(t),n=[...a.slice(i+1),...a.slice(0,i)].find(x=>!x.value);n?n.focus():$('commit').focus()}
   else if(t.id==='man'){e.preventDefault();$('next').click()}
   else if(t.id&&t.id.startsWith('nm-')){e.preventDefault();const a=[...document.querySelectorAll('.set input')],n=a[a.indexOf(t)+1];n?n.focus():$('addp').click()}});
+document.addEventListener('visibilitychange',awake);
 document.addEventListener('focusout',()=>{if(late)setTimeout(()=>{const a=document.activeElement;if(late&&!(a&&a.id.startsWith('pt-'))){late=false;draw()}},300)});
 $('dlg').addEventListener('cancel',e=>{e.preventDefault();S.sheet=null;draw()});
 
