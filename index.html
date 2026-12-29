@@ -75,7 +75,7 @@ td button{width:100%;min-width:54px;font-weight:500}td .bust{color:var(--red)}td
 .hist .del{padding:0 14px;color:var(--red);font-weight:500;font-size:14px}
 .wins{display:grid;gap:8px}.wins button{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 10px;width:100%;text-align:left;background:var(--row);border-radius:14px;padding:10px 14px 12px}.wins button>span:nth-last-child(3){grid-column:2;font-weight:500;overflow-wrap:anywhere}.wins small{color:var(--mut);font-size:14px}
 .wins dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin:0;padding:12px 14px}.wins dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.wins dt{font-size:13px;color:var(--mut);line-height:1.25}.wins h3{font-size:15px;margin:4px 14px 0}.wins .note{margin:0 14px}.wins ul{list-style:none;margin:4px 14px 14px;padding:0}.wins li{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.wins li:last-child{border:0}.wins li span{flex:1;overflow-wrap:anywhere}.wins li b{font-variant-numeric:tabular-nums;font-weight:500}.wins li .up{font-weight:900}.wins dd{margin:0;font-weight:700;font-size:20px}
-.tit{display:grid;gap:8px;list-style:none;margin:0 0 14px;padding:0}.tit li{background:var(--row);border-radius:14px;padding:10px 14px;border-left:8px solid var(--sun)}.tit b{font-weight:700}.tit small{display:block;color:var(--mut);font-size:14px;overflow-wrap:anywhere}
+.tit{display:grid;gap:8px;list-style:none;margin:0 0 14px;padding:0}.tit li{background:var(--row);border-radius:14px;padding:10px 14px;border-left:8px solid var(--sun)}.tit .rec{background:var(--sun);color:#141a3a;--mut:#322a45;border-color:#141a3a}.tit b{font-weight:700}.tit small{display:block;color:var(--mut);font-size:14px;overflow-wrap:anywhere}
 .curve{background:var(--row);border-radius:14px;padding:10px 8px 8px}.curve svg{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}.curve text{font-size:13px;fill:var(--ink)}.curve .ax{font-size:12px;fill:var(--mut)}.curve .gr{stroke:var(--line);stroke-width:1}
 #read{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 6px 2px;font-size:14px;color:var(--mut);min-height:21px}#read b{color:var(--ink)}#read i{display:inline-block;width:12px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
 .opt{display:grid;gap:8px}.opt button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--row);border-radius:14px;padding:12px 14px}.opt b{font-weight:500}.opt small{display:block;color:var(--mut);font-size:14px}.opt span{flex:1}
@@ -115,7 +115,7 @@ dialog.out{animation:down .2s ease-in forwards;pointer-events:none}dialog.out::b
 <script>
 {
 /* Bei jeder Änderung an dieser Datei hochzählen, daran erkennt die App eine neue Fassung */
-const VER='2026-12-29.3';
+const VER='2026-12-29.4';
 const $=i=>document.getElementById(i),KEY='flip7-block-v1';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const COL=['#5b6475','#8a5a2b','#8f6b00','#d6245c','#1b7a63','#2b8a3e','#a8329e','#c9400c','#5a7300','#6741d9','#c92a2a','#1971c2','#343a56'];
@@ -271,8 +271,8 @@ function vGame(){
   if(auto)order.sort((a,b)=>s.t[b]-s.t[a]||a-b);
   if(s.won)head(`${esc(s.won.name)} gewinnt!`,`${s.max} Punkte nach ${n} ${n===1?'Runde':'Runden'}`,fan([12,11,10,9,8,7,6]));
   else head(`Runde ${n+1}`,s.hit?`Gleichstand mit ${s.max} Punkten: noch eine Runde!`:`${esc(giver.name)} gibt. Ziel: ${g.target} Punkte`);
-  const tt=titles(g);
-  $('app').innerHTML=`${tt.length?`<ul class="tit">${tt.map(x=>`<li><b>${x.t}: ${esc(x.who)}</b><small>${x.x}</small></li>`).join('')}</ul>`:''}<div class="pl">${order.map(i=>{
+  const tt=[...records(g).map(x=>({...x,r:1})),...titles(g)];
+  $('app').innerHTML=`${tt.length?`<ul class="tit">${tt.map(x=>`<li${x.r?' class="rec"':''}><b>${x.t}: ${esc(x.who)}</b><small>${x.x}</small></li>`).join('')}</ul>`:''}<div class="pl">${order.map(i=>{
     const p=g.players[i],t=s.t[i],e=g.draft[p.id],rank=1+s.t.filter(x=>x>t).length,rc=s.max&&rank<4?'r'+rank:'',rk=`<span class="rk" aria-label="Platz ${s.max?rank:'offen'}">${s.max?rank:'–'}${face(who(p))}</span>`,[c,v]=cell(e),w=Math.min(100,t/g.target*100),w2=Math.min(100-w,pts(e)/g.target*100);
     if(g.mode==='p'&&!s.won)return `<div data-k="${p.id}" class="pt ${rc}">${rk}<div class="who"><b>${esc(p.name)}</b><span><span class="tot">${t}</span><small>${t>=g.target?'am Ziel':'noch '+(g.target-t)}</small></span></div><input id="pt-${p.id}" data-p="${p.id}" type="text" inputmode="numeric" enterkeyhint="next" autocomplete="off" placeholder="+" aria-label="Punkte für ${esc(p.name)}" value="${typed(e)}"><button data-a="pf" data-p="${p.id}" id="pf-${p.id}" class="plus" aria-pressed="${f7(e)}" aria-label="${esc(p.name)} hat Flip 7, 15 Punkte dazu">+15</button><button data-a="pbust" data-p="${p.id}" id="pb-${p.id}" aria-pressed="${!!e&&e.b}" aria-label="${esc(p.name)} hat verzockt">✕</button><span class="bar"><i class="soft" id="pw-${p.id}" style="transform:scaleX(${(w+w2)/100})"></i><i id="bw-${p.id}" style="transform:scaleX(${w/100})"></i></span></div>`;
     const lbl=s.won?'':`<span class="now ${c}">${c==='open'?'Karten':c==='bust'?'Verzockt':'+'+v}</span>`;
@@ -306,6 +306,17 @@ function vStat(x,top,all){
 function tones(g){
   const used=new Set(),o=g.players.map(p=>{const r=who(p);if(!r||used.has(r.c))return-1;used.add(r.c);return r.c});
   return o.map((c,i)=>{if(c>=0)return[c,false];const f=[...Array(8).keys()].find(x=>!used.has(x));if(f===undefined)return[i%8,true];used.add(f);return[f,false]})}
+/* Rekorde der letzten Runde, verglichen mit allem davor. Erst ab genug Runden, sonst wäre am Anfang alles ein Rekord. */
+function records(g){
+  const n=g.rounds.length;if(!n)return[];
+  let max=0,cnt=0;const own={},before=(g,rs)=>{for(const r of rs)for(const p of g.players){const e=r[p.id];if(!has(e))continue;const v=pts(e),o=own[pk(p)]=own[pk(p)]||[0,0];cnt++;max=Math.max(max,v);o[0]=Math.max(o[0],v);o[1]++}};
+  const past=sorted().reverse().filter(x=>x.id!==g.id&&x.created<g.created);for(const x of past)before(x,x.rounds);before(g,g.rounds.slice(0,-1));
+  const now=g.players.map(p=>[p,pts(g.rounds[n-1][p.id])]),m=Math.max(...now.map(x=>x[1])),names=a=>a.map(x=>x[0].name).join(' und '),l=[];
+  if(cnt>=20&&m>max)l.push({t:'Beste Runde aller Zeiten',who:names(now.filter(x=>x[1]===m)),x:`${m} Punkte, bisher ${max}`});
+  for(const[p,v]of now){const o=own[pk(p)];if(o&&o[1]>=10&&v>o[0]&&!(cnt>=20&&v===m&&m>max))l.push({t:'Persönlicher Rekord',who:p.name,x:`${v} Punkte in einer Runde, bisher ${o[0]}`})}
+  const won=state(g).won;if(won){let c=1;for(const x of past.reverse()){const w=state(x).won;if(!w||!x.players.some(p=>pk(p)===pk(won)))continue;if(pk(w)!==pk(won))break;c++}
+    if(c>2)l.unshift({t:c+' Siege in Folge',who:won.name,x:'Wer hält das auf?'})}
+  return l.slice(0,2)}
 const sums=g=>g.players.map(p=>g.rounds.reduce((a,r)=>[...a,a[a.length-1]+pts(r[p.id])],[0]));
 let cv=null;
 /* Titel nach dem Spiel: höchstens drei, bei Gleichstand zu zweit beide, bei mehr keiner */
@@ -482,6 +493,7 @@ function play(was){
       if(bg&&bg!==now){mv(e,[{backgroundColor:bg},{backgroundColor:now}],500,{delay:wait+250,easing:'ease'});mv(e.querySelector('.rk'),[{transform:'rotateY(-180deg) scale(.6)'},{transform:'none'}],620,{delay:wait+250})}});
     if(next){mv(h,[{transform:'translateY(16px) scale(.9)',opacity:0},{transform:'none',opacity:1}],450);
       const t=document.querySelector('tbody tr');if(t&&n.n>o.n)mv(t,[{opacity:0},{opacity:1}],500,{delay:300,easing:'ease'})}
+    if(next&&n.n>o.n)document.querySelectorAll('.rec').forEach((e,i)=>mv(e,[{transform:'scale(.7) rotate(-3deg)',opacity:0},{transform:'none',opacity:1}],520,{delay:350+i*120}));
     if(n.won&&!o.won){deal();confetti()}
     if(o.dis&&!n.dis)pop($('commit'));
     if(d&&d.a==='pbust'&&d.on)shake(rows.find(e=>e.dataset.k===d.p));
